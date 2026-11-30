@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кадр — угадай фильм с другом</title>
+<meta name="description" content="Онлайн-игра для двоих: угадайте фильм по одному кадру быстрее друга.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script>window.__API_BASE__ = '';</script>
+</head>
+<body>
+<a class="skip" href="javascript:void(0)" onclick="document.getElementById('app').focus()">К содержимому</a>
+<header class="top">
+  <button class="brand" id="brand" aria-label="Кадр — на главную" data-testid="link-home">
+    <span class="brand-perf" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-word">КАДР</span>
+  </button>
+  <div class="top-room" id="topRoom" hidden>
+    <span class="muted">Комната</span> <strong id="topCode" data-testid="text-room-code-top"></strong>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./app.js"></script>
+</body>
+</html>

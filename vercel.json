@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/api/:path*", "destination": "/api/game?path=:path*" }],
+  "functions": { "api/game.js": { "maxDuration": 10 } }
+}

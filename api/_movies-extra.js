@@ -230,5 +230,35 @@ module.exports = [
         "attribution": "Blender Foundation / Project Mango"
       }
     ]
+  },
+  {
+    "id": "m113",
+    "ru": "Сита поёт блюз",
+    "en": "Sita Sings the Blues",
+    "aliases": ["Sita Sings the Blues", "Сита поёт блюз"],
+    "year": 2008,
+    "frames": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/05.RamSitaGods.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:05.RamSitaGods.png",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "Nina Paley"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Hanuman_burns_Lanka.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanuman_burns_Lanka.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "attribution": "Nina Paley"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/SitaCriesARiver.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SitaCriesARiver.png",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "attribution": "Nina Paley"
+      }
+    ]
   }
 ];

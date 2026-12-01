@@ -291,4 +291,51 @@ module.exports = [
       }
     ]
   }
+,
+  {
+    "id": "m115",
+    "ru": "Пробежка за кофе",
+    "en": "Coffee Run",
+    "aliases": ["Coffee Run", "Пробежка за кофе"],
+    "year": 2020,
+    "frames": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Coffee_Run_-_screenshot-Location_02_Alone_1-Run_1.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_screenshot-Location_02_Alone_1-Run_1.png",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Blender Foundation"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Coffee_Run_-_screenshot-Location_05_Breakup-Run_1.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_screenshot-Location_05_Breakup-Run_1.png",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Blender Foundation"
+      }
+    ]
+  },
+  {
+    "id": "m116",
+    "ru": "Стакан наполовину",
+    "en": "Glass Half",
+    "aliases": ["Glass Half"],
+    "year": 2015,
+    "frames": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Glass_Half_-_screenshot-Min_and_Max_artwork_dog.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glass_Half_-_screenshot-Min_and_Max_artwork_dog.png",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Blender Foundation"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Glass_Half_-_screenshot-Min_and_Max_artwork_nature.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glass_Half_-_screenshot-Min_and_Max_artwork_nature.png",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Blender Foundation"
+      }
+    ]
+  }
 ];

@@ -22,7 +22,7 @@ for (const movie of movies) {
     continue;
   }
   for (const frame of movie.frames) {
-    if (typeof frame !== 'string' || path.basename(frame) !== frame || !/\\.(jpe?g|png|webp)$/i.test(frame)) {
+    if (typeof frame !== 'string' || path.basename(frame) !== frame || !/\.(jpe?g|png|webp)$/i.test(frame)) {
       errors.push(movie.id + ': недопустимое имя файла кадра: ' + frame);
       continue;
     }

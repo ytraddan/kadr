@@ -22,21 +22,18 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Find galleries and collect two frame URLs per popular film
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            npm run catalog:discover -- --apply --preview
-          else
-            npm run catalog:discover -- --preview
-          fi
+          npm run catalog:discover -- --apply
       - name: Validate imported catalog
-        if: github.event_name == 'push'
         run: npm run catalog:check
       - name: Commit catalog additions
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -45,7 +42,8 @@ jobs:
             echo 'No new film records to commit.'
           else
             git commit -m 'Add popular movie screencap frames'
-            git push origin HEAD:${GITHUB_REF_NAME}
+            TARGET_BRANCH="${{ github.event.pull_request.head.ref || github.ref_name }}"
+          git push origin "HEAD:${TARGET_BRANCH}"
           fi
       - name: Upload discovery report
         uses: actions/upload-artifact@v4

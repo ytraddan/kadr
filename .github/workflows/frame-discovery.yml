@@ -2,16 +2,6 @@ name: Movie screencap discovery
 
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/special-rounds-movie-catalog]
-    paths:
-      - 'scripts/discover-movie-screencaps.js'
-      - '.github/workflows/frame-discovery.yml'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'scripts/discover-movie-screencaps.js'
-      - '.github/workflows/frame-discovery.yml'
 
 permissions:
   contents: write
@@ -19,7 +9,7 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +19,7 @@ jobs:
           node-version: 20
       - name: Find galleries and collect two frame URLs per popular film
         run: |
-          npm run catalog:discover -- --apply
+          npm run catalog:discover -- --preview --apply
       - name: Validate imported catalog
         run: npm run catalog:check
       - name: Commit catalog additions

@@ -282,6 +282,7 @@
             <span class="hint ${st.hint ? 'show' : ''}" id="hint" data-testid="text-hint">${esc(st.hint || '')}</span>
             ${rv ? `<figcaption class="answer" data-testid="text-answer"><span class="eyebrow">Это был фильм</span><strong>${esc(rv.ru)}</strong><span>${esc(rv.en !== rv.ru ? rv.en + ' · ' : '')}${rv.year}</span></figcaption>` : ''}
           </figure>
+          <p class="muted small round-instruction" data-testid="text-instruction">${st.phase === 'round' ? (st.mode === 'options' ? 'Выберите фильм, из которого взят кадр.' : 'Введите название фильма, показанного на кадре.') : 'Ответ на раунд'}</p>
           <div id="answerZone">${st.mode === 'options' ? optionsHTML(st) : inputHTML(st)}</div>
         </div>
         <aside class="side">

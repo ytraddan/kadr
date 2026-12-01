@@ -39,7 +39,7 @@
     if (!res.ok) throw new Error((data && data.detail && (typeof data.detail === 'string' ? data.detail : 'Ошибка запроса')) || 'Ошибка сервера');
     return data;
   }
-  const frameUrl = (f) => /^https?:\/\//i.test(f) ? f : `./frames/${f}`;
+  const frameUrl = (f) => `./frames/${f}`;
   const initials = (n) => n.trim().slice(0, 1).toUpperCase();
   const plural = (n, a, b, c) => {
     const m10 = n % 10, m100 = n % 100;
@@ -280,7 +280,7 @@
             <img id="frameImg" src="${frameUrl(st.frame)}" alt="Кадр из фильма — угадайте, из какого" data-testid="img-frame">
             <div class="frame-skel" aria-hidden="true"></div>
             <span class="hint ${st.hint ? 'show' : ''}" id="hint" data-testid="text-hint">${esc(st.hint || '')}</span>
-            ${rv ? `<figcaption class="answer" data-testid="text-answer"><span class="eyebrow">Это был фильм</span><strong>${esc(rv.ru)}</strong><span>${esc(rv.en !== rv.ru ? rv.en + ' · ' : '')}${rv.year}</span>${rv.credit ? `<small class="frame-credit">Кадры: <a href="${esc(rv.creditUrl || '#')}" target="_blank" rel="noopener noreferrer">${esc(rv.credit)}</a> · <a href="${esc(rv.licenseUrl || '#')}" target="_blank" rel="noopener noreferrer">${esc(rv.license || 'лицензия')}</a></small>` : ''}</figcaption>` : ''}
+            ${rv ? `<figcaption class="answer" data-testid="text-answer"><span class="eyebrow">Это был фильм</span><strong>${esc(rv.ru)}</strong><span>${esc(rv.en !== rv.ru ? rv.en + ' · ' : '')}${rv.year}</span></figcaption>` : ''}
           </figure>
           <div id="answerZone">${st.mode === 'options' ? optionsHTML(st) : inputHTML(st)}</div>
         </div>
@@ -397,7 +397,7 @@
         <h2 class="recap-h">Все кадры игры</h2>
         <div class="recap">${st.history.map((h, i) => {
           const marks = st.players.map((p) => { const r = h.results[p.id]; return `<span class="ava sm ${r && r.ok ? 'ok' : 'no'}" title="${esc(p.name)}: ${r && r.ok ? '+' + r.pts : 'мимо'}">${esc(initials(p.name))}</span>`; }).join('');
-          return `<figure class="recap-item"><img src="${frameUrl(h.frame)}" alt="Кадр из фильма «${esc(h.ru)}»" loading="lazy"><figcaption><span class="n">${i + 1}</span><span class="t"><b>${esc(h.ru)}</b><small>${h.year}</small>${h.credit ? `<small class="frame-credit">Кадры: <a href="${esc(h.creditUrl || '#')}" target="_blank" rel="noopener noreferrer">${esc(h.credit)}</a> · <a href="${esc(h.licenseUrl || '#')}" target="_blank" rel="noopener noreferrer">${esc(h.license || 'лицензия')}</a></small>` : ''}</span><span class="marks">${marks}</span></figcaption></figure>`;
+          return `<figure class="recap-item"><img src="${frameUrl(h.frame)}" alt="Кадр из фильма «${esc(h.ru)}»" loading="lazy"><figcaption><span class="n">${i + 1}</span><span class="t"><b>${esc(h.ru)}</b><small>${h.year}</small></span><span class="marks">${marks}</span></figcaption></figure>`;
         }).join('')}</div>
       </section>`;
     const again = $('#again');

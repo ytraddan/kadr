@@ -251,7 +251,7 @@
 
   function renderPlay(st) {
     const myAns = st.myAnswer;
-    const key = ['play', st.round, st.phase, st.frame, JSON.stringify(st.answered), JSON.stringify(myAns), st.hint || '', st.players.map((p) => p.score + ':' + p.online).join(',')].join('|');
+    const key = ['play', st.round, st.phase, st.kind || 'image', st.frame, JSON.stringify(st.clue || {}), JSON.stringify(st.answered), JSON.stringify(myAns), st.hint || '', st.players.map((p) => p.score + ':' + p.online).join(',')].join('|');
     if (S.renderedKey === key) return;
     const sameRound = S.view === 'play' && S.playRound === st.round && S.playPhase === st.phase;
     S.view = 'play'; S.renderedKey = key; S.playRound = st.round; S.playPhase = st.phase;
@@ -270,14 +270,14 @@
       <section class="play">
         <div class="stage">
           <div class="hud">
-            <span class="round-no" data-testid="text-round">Кадр <b>${st.round}</b> из ${st.rounds}</span>
+            <span class="round-no" data-testid="text-round">Раунд <b>${st.round}</b> из ${st.rounds} · ${({ image: "по кадру", plot: "по описанию", cast: "по актёрам", credits: "по подсказкам" })[st.kind || "image"]}</span>
             ${st.phase === 'round'
               ? `<span class="timer-num" id="timerNum" data-testid="text-timer">${st.seconds}</span>`
               : `<span class="muted small">дальше через <b id="nextIn">${REVEAL()}</b></span>`}
           </div>
           <div class="timer"><div class="timer-fill" id="timerFill" style="transform:scaleX(${st.phase === 'round' ? 1 : 0})"></div></div>
           <figure class="frame ${st.phase === 'reveal' ? 'revealed' : ''}">
-            <img id="frameImg" src="${frameUrl(st.frame)}" alt="Кадр из фильма — угадайте, из какого" data-testid="img-frame">
+            ${(st.kind || "image") === "image" ? `<img id="frameImg" src="${frameUrl(st.frame)}" alt="Кадр из фильма — угадайте, из какого" data-testid="img-frame">` : `<div class="clue-copy"><span class="eyebrow">Специальный раунд</span>${st.kind === "plot" ? `<p>${esc(st.clue?.plot || "Угадайте фильм по описанию")}</p>` : st.kind === "cast" ? `<p class="clue-cast">${(st.clue?.cast || []).map((name) => `<span>${esc(name)}</span>`).join("")}</p>` : `<p><b>Режиссёр:</b> ${esc(st.clue?.director || "—")}</p><p><b>Жанры:</b> ${esc((st.clue?.genres || []).join(" · "))}</p>`}</div>`}
             <div class="frame-skel" aria-hidden="true"></div>
             <span class="hint ${st.hint ? 'show' : ''}" id="hint" data-testid="text-hint">${esc(st.hint || '')}</span>
             ${rv ? `<figcaption class="answer" data-testid="text-answer"><span class="eyebrow">Это был фильм</span><strong>${esc(rv.ru)}</strong><span>${esc(rv.en !== rv.ru ? rv.en + ' · ' : '')}${rv.year}</span></figcaption>` : ''}
@@ -291,8 +291,7 @@
         </aside>
       </section>`;
     const img = $('#frameImg');
-    const markLoaded = () => img.closest('.frame').classList.add('loaded');
-    if (img.complete) markLoaded(); else img.addEventListener('load', markLoaded);
+    if (img) { const markLoaded = () => img.closest('.frame').classList.add('loaded'); if (img.complete) markLoaded(); else img.addEventListener('load', markLoaded); }
     bindAnswer(st);
     // preload nothing else (frames are secret until the round)
   }
@@ -397,7 +396,7 @@
         <h2 class="recap-h">Все кадры игры</h2>
         <div class="recap">${st.history.map((h, i) => {
           const marks = st.players.map((p) => { const r = h.results[p.id]; return `<span class="ava sm ${r && r.ok ? 'ok' : 'no'}" title="${esc(p.name)}: ${r && r.ok ? '+' + r.pts : 'мимо'}">${esc(initials(p.name))}</span>`; }).join('');
-          return `<figure class="recap-item"><img src="${frameUrl(h.frame)}" alt="Кадр из фильма «${esc(h.ru)}»" loading="lazy"><figcaption><span class="n">${i + 1}</span><span class="t"><b>${esc(h.ru)}</b><small>${h.year}</small></span><span class="marks">${marks}</span></figcaption></figure>`;
+          return `<figure class="recap-item">${h.frame ? `<img src="${frameUrl(h.frame)}" alt="Кадр из фильма «${esc(h.ru)}»" loading="lazy">` : `<div class="recap-special">${({ plot: "По описанию", cast: "По актёрам", credits: "По подсказкам" })[h.kind] || "Спецраунд"}</div>`}<figcaption><span class="n">${i + 1}</span><span class="t"><b>${esc(h.ru)}</b><small>${h.year}</small></span><span class="marks">${marks}</span></figcaption></figure>`;
         }).join('')}</div>
       </section>`;
     const again = $('#again');

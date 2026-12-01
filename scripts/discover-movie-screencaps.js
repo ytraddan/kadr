@@ -1,5 +1,5 @@
 // Discover real movie frames from the curated Movie-Screencaps galleries.
-// Preview downloads are parallelized and required before records enter the playable catalog.
+// Frames are linked remotely; no image files are downloaded into the repository.
 // This creates a review report only; it never downloads images or edits the playable catalog.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -217,7 +217,7 @@ function applyCatalog(report) {
   let source = fs.readFileSync(catalogPath, 'utf8');
   const existingIds = new Set([...source.matchAll(/\bid\s*:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]));
   const additions = report.films
-    .filter((film) => film.selected && film.selected.length >= 2 && film.selected.every((frame) => frame.previewFile && !frame.previewError) && !existingIds.has(film.id))
+    .filter((film) => film.selected && film.selected.length >= 2 && !existingIds.has(film.id))
     .map((film) => ({
       id: film.id,
       ru: film.ru,
@@ -280,7 +280,7 @@ function applyCatalog(report) {
     lines.push('- Gallery: ' + film.sourceUrl, '');
   }
   fs.writeFileSync('artifacts/movie-screencaps-discovery.md', lines.join('\n'));
-  if (process.argv.includes('--preview') || process.argv.includes('--apply')) {
+  if (process.argv.includes('--preview')) {
     await savePreviews(report);
     fs.writeFileSync('artifacts/movie-screencaps-discovery.json', JSON.stringify(report, null, 2));
   }

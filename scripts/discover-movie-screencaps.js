@@ -216,8 +216,9 @@ function applyCatalog(report) {
     .filter((film) => film.selected && film.selected.length >= 2 && !existingIds.has(film.id))
     .map((film) => ({
       id: film.id,
-      title: film.ru,
+      ru: film.ru,
       en: film.en,
+      aliases: [film.ru, film.en],
       year: film.year,
       frames: film.selected.slice(0, 2).map(({ url, sourceUrl, attribution, rightsStatus, rightsUrl }) => ({ url, sourceUrl, attribution, rightsStatus, rightsUrl }))
     }));

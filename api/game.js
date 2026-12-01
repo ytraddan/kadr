@@ -121,71 +121,7 @@ function playerByToken(r, token) {
 const online = (p) => now() - p.seen < 8;
 const byId = (id) => MOVIES.find((m) => m.id === id);
 
-// ---------- TMDB catalog ----------
 // Keep the API Read Access Token on the server. Cache the expanded catalog in Redis for 12 hours.
-let catalogLoaded = false;
-async function ensureCatalog() {
-  if (catalogLoaded) return;
-  const token = process.env.TMDB_API_READ_ACCESS_TOKEN;
-  if (!token) { catalogLoaded = true; return; }
-  try {
-    const cached = await redis(['GET', 'kadr:tmdb:movies:v1']);
-    if (cached) {
-      const parsed = JSON.parse(cached);
-      if (Array.isArray(parsed) && parsed.length >= 400) {
-        const ids = new Set(MOVIES.map((m) => m.id));
-        MOVIES = MOVIES.concat(parsed.filter((m) => !ids.has(m.id)));
-        catalogLoaded = true;
-        return;
-      }
-    }
-    const pages = Array.from({ length: 25 }, (_, i) => i + 1);
-    const batches = [];
-    for (let i = 0; i < pages.length; i += 25) {
-      const group = await Promise.all(pages.slice(i, i + 25).map(async (page) => {
-        const url = new URL('https://api.themoviedb.org/3/discover/movie');
-        url.searchParams.set('include_adult', 'false');
-        url.searchParams.set('include_video', 'false');
-        url.searchParams.set('language', 'ru-RU');
-        url.searchParams.set('page', String(page));
-        url.searchParams.set('sort_by', 'popularity.desc');
-        url.searchParams.set('vote_count.gte', '100');
-        const response = await fetch(url, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/json' } });
-        if (!response.ok) throw new Error('TMDB HTTP ' + response.status);
-        return response.json();
-      }));
-      batches.push(...group.flatMap((data) => data.results || []));
-    }
-    const existing = new Set(MOVIES.map((m) => m.id));
-    const extra = [];
-    for (const movie of batches) {
-      if (!movie || !movie.id || existing.has('tmdb-' + movie.id)) continue;
-      const images = [movie.backdrop_path, movie.poster_path].filter(Boolean);
-      if (!images.length) continue;
-      const year = Number(String(movie.release_date || '').slice(0, 4));
-      if (!year) continue;
-      const ru = String(movie.title || movie.original_title || '').trim();
-      const en = String(movie.original_title || movie.title || '').trim();
-      if (!ru || !en) continue;
-      const item = {
-        id: 'tmdb-' + movie.id, ru, en, aliases: [en, movie.title].filter(Boolean),
-        year, frames: images.map((path) => 'https://image.tmdb.org/t/p/w1280' + path),
-      };
-      existing.add(item.id);
-      extra.push(item);
-    }
-    if (extra.length >= 300) {
-      MOVIES = MOVIES.concat(extra);
-      await redis(['SET', 'kadr:tmdb:movies:v1', JSON.stringify(extra), 'EX', 43200]);
-    }
-    catalogLoaded = true;
-  } catch (error) {
-    // A TMDB outage must never prevent an otherwise playable game.
-    console.error('TMDB catalog unavailable:', error.message);
-    catalogLoaded = true;
-  }
-}
-
 // ---------- game flow ----------
 function makeGamePlan(rounds) {
   const specialCount = Math.min(4, Math.floor(rounds / 5));
@@ -312,7 +248,7 @@ async function route(method, parts, body, query) {
     await saveRoom(r);
     return { code, token };
   }
-  if (parts[0] === 'health') return { ok: true, movies: MOVIES.length, storage: R_URL ? 'redis' : 'memory', tmdb: !!process.env.TMDB_API_READ_ACCESS_TOKEN };
+  if (parts[0] === 'health') return { ok: true, movies: MOVIES.length, storage: R_URL ? 'redis' : 'memory' };
   if (parts[0] !== 'rooms' || !parts[1]) throw httpErr(404, 'Не найдено');
   const code = parts[1].toUpperCase();
   const action = parts[2] || '';
@@ -354,7 +290,6 @@ async function route(method, parts, body, query) {
         if (me.id !== r.host) throw httpErr(403, 'Начать может только создатель комнаты');
         if (r.phase !== 'lobby' && r.phase !== 'final') throw httpErr(409, 'Игра уже идёт');
         for (const p of r.players) Object.assign(p, { score: 0, streak: 0, best: 0, correct: 0 });
-        await ensureCatalog();
         const plan = makeGamePlan(r.rounds);
         r.deck = plan.deck; r.roundKinds = plan.roundKinds;
         r.round = 0; r.history = [];

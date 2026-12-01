@@ -39,7 +39,15 @@
     if (!res.ok) throw new Error((data && data.detail && (typeof data.detail === 'string' ? data.detail : 'Ошибка запроса')) || 'Ошибка сервера');
     return data;
   }
-  const frameUrl = (f) => `./frames/${f}`;
+  const frameUrl = (f) => typeof f === 'string' ? `./frames/${encodeURIComponent(f)}` : (f && typeof f.url === 'string' ? f.url : '');
+  const frameCredit = (f) => {
+    if (!f || typeof f !== 'object') return '';
+    const attribution = esc(f.attribution || f.author || 'Источник изображения');
+    const license = esc(f.license || 'Лицензия');
+    const source = f.sourceUrl ? `<a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener noreferrer">Источник</a>` : '';
+    const terms = f.licenseUrl ? `<a href="${esc(f.licenseUrl)}" target="_blank" rel="noopener noreferrer">${license}</a>` : license;
+    return `<p class="frame-credit">${attribution}${source ? ' · ' + source : ''} · ${terms}</p>`;
+  };
   const initials = (n) => n.trim().slice(0, 1).toUpperCase();
   const plural = (n, a, b, c) => {
     const m10 = n % 10, m100 = n % 100;
@@ -291,7 +299,13 @@
         </aside>
       </section>`;
     const img = $('#frameImg');
-    if (img) { const markLoaded = () => img.closest('.frame').classList.add('loaded'); if (img.complete) markLoaded(); else img.addEventListener('load', markLoaded); }
+    if (img) {
+      const frame = img.closest('.frame');
+      const markLoaded = () => frame.classList.add('loaded');
+      const markFailed = () => { frame.classList.add('loaded', 'failed'); };
+      if (img.complete) { if (img.naturalWidth) markLoaded(); else markFailed(); }
+      else { img.addEventListener('load', markLoaded, { once: true }); img.addEventListener('error', markFailed, { once: true }); }
+    }
     bindAnswer(st);
     // preload nothing else (frames are secret until the round)
   }
@@ -396,7 +410,7 @@
         <h2 class="recap-h">Все кадры игры</h2>
         <div class="recap">${st.history.map((h, i) => {
           const marks = st.players.map((p) => { const r = h.results[p.id]; return `<span class="ava sm ${r && r.ok ? 'ok' : 'no'}" title="${esc(p.name)}: ${r && r.ok ? '+' + r.pts : 'мимо'}">${esc(initials(p.name))}</span>`; }).join('');
-          return `<figure class="recap-item">${h.frame ? `<img src="${frameUrl(h.frame)}" alt="Кадр из фильма «${esc(h.ru)}»" loading="lazy">` : `<div class="recap-special">${({ plot: "По описанию", cast: "По актёрам", credits: "По подсказкам" })[h.kind] || "Спецраунд"}</div>`}<figcaption><span class="n">${i + 1}</span><span class="t"><b>${esc(h.ru)}</b><small>${h.year}</small></span><span class="marks">${marks}</span></figcaption></figure>`;
+          return `<figure class="recap-item">${h.frame ? `<img src="${esc(frameUrl(h.frame))}" alt="Кадр из фильма «${esc(h.ru)}»" loading="lazy">` : `<div class="recap-special">${({ plot: "По описанию", cast: "По актёрам", credits: "По подсказкам" })[h.kind] || "Спецраунд"}</div>`}${h.frame ? frameCredit(h.frame) : ''}<figcaption><span class="n">${i + 1}</span><span class="t"><b>${esc(h.ru)}</b><small>${h.year}</small></span><span class="marks">${marks}</span></figcaption></figure>`;
         }).join('')}</div>
       </section>`;
     const again = $('#again');

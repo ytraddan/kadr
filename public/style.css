@@ -281,3 +281,5 @@ main{padding:clamp(16px,3vw,32px) clamp(16px,4vw,40px) 48px;max-width:1280px;mar
 .clue-copy .clue-main{font-size:clamp(17px,2.4vw,23px);line-height:1.4;overflow-wrap:anywhere}
 .clue-cast span{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:560px){.frame:has(.clue-copy){padding:12px 0}.clue-copy{padding:18px 16px;gap:12px}.clue-copy h2{font-size:22px}.clue-copy .clue-instruction{font-size:14px}.clue-cast{gap:8px}.clue-cast span{font-size:13px}}
+
+.frame:has(.clue-copy) .answer{position:relative;inset:auto;padding:14px 18px;background:linear-gradient(transparent,oklch(0 0 0 / .25));}

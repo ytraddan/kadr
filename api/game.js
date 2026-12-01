@@ -1,6 +1,9 @@
 // Кадр — серверная логика комнат для Vercel. Состояние хранится в Upstash Redis (REST).
 const crypto = require('crypto');
-let MOVIES = require('./_movies.js');
+const BASE_MOVIES = require('./_movies.js');
+const EXTRA_MOVIES = require('./_movies-extra.js');
+const MOVIES = [...BASE_MOVIES, ...EXTRA_MOVIES];
+const IMAGE_MOVIES = MOVIES.filter((m) => Array.isArray(m.frames) && m.frames.length > 0);
 const CLUES = require('./_clues.js');
 
 const REVEAL_SEC = 6;
@@ -125,7 +128,7 @@ const byId = (id) => MOVIES.find((m) => m.id === id);
 // ---------- game flow ----------
 function makeGamePlan(rounds) {
   const specialCount = Math.min(4, Math.floor(rounds / 5));
-  const eligible = shuffle(MOVIES.filter((m) => CLUES[m.id]).map((m) => m.id));
+  const eligible = shuffle(IMAGE_MOVIES.filter((m) => CLUES[m.id]).map((m) => m.id));
   const positions = [];
   const candidates = shuffle(Array.from({ length: rounds }, (_, i) => i).filter((i) => i > 0 && i < rounds - 1));
   if (specialCount > 0 && eligible.length > 0) {
@@ -145,7 +148,7 @@ function makeGamePlan(rounds) {
     deck[pos] = id;
     roundKinds[pos] = types[i % types.length];
   });
-  const rest = shuffle(MOVIES.map((m) => m.id).filter((id) => !used.has(id)));
+  const rest = shuffle(IMAGE_MOVIES.map((m) => m.id).filter((id) => !used.has(id)));
   for (let i = 0; i < rounds; i++) if (!deck[i]) deck[i] = rest.shift();
   return { deck, roundKinds };
 }
@@ -158,7 +161,7 @@ function startRound(r) {
   const frame = kind === 'image' ? rnd(m.frames) : null;
   let options = null, correctIndex = null;
   if (r.mode === 'options') {
-    const others = MOVIES.filter((x) => x.id !== m.id)
+    const others = IMAGE_MOVIES.filter((x) => x.id !== m.id)
       .map((x) => [Math.abs(x.year - m.year) + Math.random() * 25, x])
       .sort((a, b) => a[0] - b[0]).slice(0, 3).map((x) => x[1]);
     const opts = shuffle([m, ...others]);
@@ -250,7 +253,7 @@ async function route(method, parts, body, query) {
     await saveRoom(r);
     return { code, token };
   }
-  if (parts[0] === 'health') return { ok: true, movies: MOVIES.length, storage: R_URL ? 'redis' : 'memory' };
+  if (parts[0] === 'health') return { ok: true, movies: MOVIES.length, imageMovies: IMAGE_MOVIES.length, frames: IMAGE_MOVIES.reduce((n, m) => n + m.frames.length, 0), storage: R_URL ? 'redis' : 'memory' };
   if (parts[0] !== 'rooms' || !parts[1]) throw httpErr(404, 'Не найдено');
   const code = parts[1].toUpperCase();
   const action = parts[2] || '';

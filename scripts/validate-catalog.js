@@ -42,8 +42,9 @@ for (const movie of movies) {
     };
     if (!isHttps(frame.url)) errors.push(movie.id + ': внешний кадр должен иметь HTTPS url');
     if (!isHttps(frame.sourceUrl)) errors.push(movie.id + ': у внешнего кадра должна быть HTTPS-ссылка на страницу источника');
-    if (!isHttps(frame.licenseUrl)) errors.push(movie.id + ': у внешнего кадра должна быть HTTPS-ссылка на лицензию');
-    if (typeof frame.license !== 'string' || !frame.license.trim()) errors.push(movie.id + ': у внешнего кадра не указана лицензия');
+    const hasLicense = isHttps(frame.licenseUrl) && typeof frame.license === 'string' && frame.license.trim();
+    const hasRightsNote = isHttps(frame.rightsUrl) && typeof frame.rightsStatus === 'string' && frame.rightsStatus.trim();
+    if (!hasLicense && !hasRightsNote) errors.push(movie.id + ': нужен либо текст/ссылка лицензии, либо явный статус прав со ссылкой на источник/политику');
     if (typeof frame.attribution !== 'string' || !frame.attribution.trim()) errors.push(movie.id + ': у внешнего кадра не указана атрибуция автора/правообладателя');
     if (frame.url && remoteUrls.has(frame.url)) errors.push(movie.id + ': внешний URL кадра повторно используется: ' + frame.url);
     if (frame.url) remoteUrls.add(frame.url);

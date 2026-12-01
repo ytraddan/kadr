@@ -39,7 +39,7 @@
     if (!res.ok) throw new Error((data && data.detail && (typeof data.detail === 'string' ? data.detail : 'Ошибка запроса')) || 'Ошибка сервера');
     return data;
   }
-  const frameUrl = (f) => /^https?:\/\//i.test(String(f || '')) ? String(f) : `./frames/${f}`;
+  const frameUrl = (f) => `./frames/${f}`;
   const initials = (n) => n.trim().slice(0, 1).toUpperCase();
   const plural = (n, a, b, c) => {
     const m10 = n % 10, m100 = n % 100;
@@ -277,7 +277,7 @@
           </div>
           <div class="timer"><div class="timer-fill" id="timerFill" style="transform:scaleX(${st.phase === 'round' ? 1 : 0})"></div></div>
           <figure class="frame ${st.phase === 'reveal' ? 'revealed' : ''}">
-            ${(st.kind || "image") === "image" ? `<img id="frameImg" src="${frameUrl(st.frame)}" alt="Кадр из фильма — угадайте, из какого" data-testid="img-frame">` : `<div class="clue-copy"><span class="eyebrow">Специальный раунд</span>${st.kind === "plot" ? `<p>${esc(st.clue?.plot || "Угадайте фильм по описанию")}</p>` : st.kind === "cast" ? `<p class="clue-cast">${(st.clue?.cast || []).map((name) => `<span>${esc(name)}</span>`).join("")}</p>` : `<p><b>Режиссёр:</b> ${esc(st.clue?.director || "—")}</p><p><b>Жанры:</b> ${esc((st.clue?.genres || []).join(" · "))}</p>`}</div>`}
+            ${(st.kind || "image") === "image" ? `<img id="frameImg" src="${frameUrl(st.frame)}" alt="Кадр из фильма — угадайте, из какого" data-testid="img-frame">` : `<div class="clue-copy"><span class="eyebrow">Специальный раунд · без кадров</span>${st.kind === "plot" ? `<h2>Угадайте фильм по описанию сюжета</h2><p class="clue-instruction">Прочитайте описание и выберите название фильма ниже</p><p class="clue-main">${esc(st.clue?.plot || "Какой это фильм?")}</p>` : st.kind === "cast" ? `<h2>Какой фильм объединяет этих актёров?</h2><p class="clue-instruction">Все эти актёры снимались в одном фильме. Найдите его среди вариантов</p><p class="clue-cast">${(st.clue?.cast || []).map((name) => `<span>${esc(name)}</span>`).join("")}</p>` : `<h2>Угадайте фильм по подсказкам</h2><p class="clue-instruction">Используйте информацию о режиссёре и жанрах, чтобы найти фильм</p><div class="clue-facts"><p><b>Режиссёр</b><span>${esc(st.clue?.director || "—")}</span></p><p><b>Жанры</b><span>${esc((st.clue?.genres || []).join(" · "))}</span></p></div>`}</div>`}}
             ${(st.kind || "image") === "image" ? '<div class="frame-skel" aria-hidden="true"></div>' : ""}
             <span class="hint ${st.hint ? 'show' : ''}" id="hint" data-testid="text-hint">${esc(st.hint || '')}</span>
             ${rv ? `<figcaption class="answer" data-testid="text-answer"><span class="eyebrow">Это был фильм</span><strong>${esc(rv.ru)}</strong><span>${esc(rv.en !== rv.ru ? rv.en + ' · ' : '')}${rv.year}</span></figcaption>` : ''}

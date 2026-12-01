@@ -145,35 +145,28 @@ async function discover(movie) {
     await sleep(350);
   }
   const all = [...new Set(pageSets.flatMap((p) => p.images))];
-  if (all.length < 2) {
-    return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected: [], errors, status: 'insufficient-images' };
+  const fullSize = all.filter((url) => {
+    try { const parsed = new URL(url); return parsed.hostname === 'i0.wp.com' && parsed.pathname.includes('/imgs.screencaps.us/'); }
+    catch (_) { return false; }
+  });
+  const usable = fullSize.length >= 2 ? fullSize : all;
+  if (usable.length < 2) {
+    return { ...movie, sourceUrl: pageUrl, imageCount: usable.length, selected: [], errors, status: 'insufficient-images' };
   }
 
-  let selectedUrls = [];
-  if (pageSets.length >= 2 && pageSets[0].images.length && pageSets[1].images.length) {
-    const first = pageSets[0].images;
-    const second = pageSets[1].images;
-    selectedUrls = [
-      first[Math.min(first.length - 1, Math.max(2, Math.floor(first.length * 0.34)))],
-      second[Math.min(second.length - 1, Math.max(2, Math.floor(second.length * 0.68)))]
-    ];
-  }
-  if (selectedUrls.length < 2 || selectedUrls[0] === selectedUrls[1]) {
-    const indexes = [
-      Math.min(all.length - 1, Math.max(2, Math.floor(all.length * 0.28))),
-      Math.min(all.length - 1, Math.max(3, Math.floor(all.length * 0.76)))
-    ];
-    selectedUrls = indexes.map((index) => all[index]);
-  }
+  let selectedUrls = [
+    usable[Math.min(usable.length - 1, Math.floor(usable.length * 0.34))],
+    usable[Math.min(usable.length - 1, Math.floor(usable.length * 0.78))]
+  ];
   selectedUrls = [...new Set(selectedUrls)].filter(Boolean).slice(0, 2);
   if (selectedUrls.length < 2) {
     return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected: [], errors, status: 'insufficient-images' };
   }
 
   const needsExtraReview = ['m115', 'm118', 'm120', 'm121', 'm131', 'm133'].includes(movie.id);
-  const candidateIndexes = [0.18, 0.32, 0.46, 0.60, 0.74, 0.88].map((ratio) => Math.min(all.length - 1, Math.floor(all.length * ratio)));
+  const candidateIndexes = [0.12, 0.26, 0.40, 0.54, 0.68, 0.92].map((ratio) => Math.min(usable.length - 1, Math.floor(usable.length * ratio)));
   const candidates = needsExtraReview
-    ? [...new Set(candidateIndexes.map((index) => all[index]).filter((url) => url && !selectedUrls.includes(url)))].map((url) => ({ url }))
+    ? [...new Set(candidateIndexes.map((index) => usable[index]).filter((url) => url && !selectedUrls.includes(url)))].map((url) => ({ url }))
     : [];
   const selected = selectedUrls.map((url) => ({
     url,
@@ -182,7 +175,7 @@ async function discover(movie) {
     rightsStatus: 'Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified',
     rightsUrl: pageUrl
   }));
-  return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected, candidates, errors, status: 'needs-visual-check' };
+  return { ...movie, sourceUrl: pageUrl, imageCount: usable.length, selected, candidates, errors, status: 'needs-visual-check' };
 }
 
 async function savePreviews(report) {

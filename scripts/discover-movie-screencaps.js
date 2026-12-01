@@ -180,6 +180,35 @@ async function discover(movie) {
   return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected, errors, status: 'needs-visual-check' };
 }
 
+async function savePreviews(report) {
+  const previewDir = path.join(process.cwd(), 'artifacts', 'previews');
+  fs.mkdirSync(previewDir, { recursive: true });
+  for (const film of report.films) {
+    for (let index = 0; index < (film.selected || []).length; index++) {
+      const frame = film.selected[index];
+      try {
+        const response = await fetch(frame.url, {
+          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; KadrCatalogReview/1.0)', 'Referer': film.sourceUrl },
+          signal: AbortSignal.timeout(12000),
+          redirect: 'follow'
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const type = (response.headers.get('content-type') || '').toLowerCase();
+        if (!type.startsWith('image/')) throw new Error('Not an image: ' + type);
+        const bytes = Buffer.from(await response.arrayBuffer());
+        if (!bytes.length || bytes.length > 12 * 1024 * 1024) throw new Error('Unexpected image size: ' + bytes.length);
+        const ext = type.includes('png') ? 'png' : type.includes('webp') ? 'webp' : type.includes('avif') ? 'avif' : 'jpg';
+        const filename = film.id + '-' + (index + 1) + '.' + ext;
+        fs.writeFileSync(path.join(previewDir, filename), bytes);
+        frame.previewFile = 'previews/' + filename;
+        frame.previewBytes = bytes.length;
+      } catch (error) {
+        frame.previewError = String(error.message || error);
+      }
+    }
+  }
+}
+
 function applyCatalog(report) {
   const catalogPath = path.join(process.cwd(), 'api', '_movies-extra.js');
   let source = fs.readFileSync(catalogPath, 'utf8');
@@ -191,7 +220,7 @@ function applyCatalog(report) {
       title: film.ru,
       en: film.en,
       year: film.year,
-      frames: film.selected.slice(0, 2)
+      frames: film.selected.slice(0, 2).map(({ url, sourceUrl, attribution, rightsStatus, rightsUrl }) => ({ url, sourceUrl, attribution, rightsStatus, rightsUrl }))
     }));
   if (!additions.length) return [];
   const insertion = source.lastIndexOf('];');
@@ -247,6 +276,9 @@ function applyCatalog(report) {
     lines.push('- Gallery: ' + film.sourceUrl, '');
   }
   fs.writeFileSync('artifacts/movie-screencaps-discovery.md', lines.join('\n'));
+  if (process.argv.includes('--preview')) {
+    await savePreviews(report);
+  }
   if (process.argv.includes('--apply')) {
     report.addedMovieIds = applyCatalog(report);
     fs.writeFileSync('artifacts/movie-screencaps-discovery.json', JSON.stringify(report, null, 2));

@@ -2,7 +2,8 @@
 const crypto = require('crypto');
 const BASE_MOVIES = require('./_movies.js');
 const EXTRA_MOVIES = require('./_movies-extra.js');
-const MOVIES = [...BASE_MOVIES, ...EXTRA_MOVIES].filter((m) => Array.isArray(m.frames) && m.frames.length > 0);
+// Для раунда нужны минимум два разных кадра: один кадр не даёт вариативности.
+const MOVIES = [...BASE_MOVIES, ...EXTRA_MOVIES].filter((m) => Array.isArray(m.frames) && m.frames.length >= 2);
 const IMAGE_MOVIES = MOVIES;
 const CLUES = require('./_clues.js');
 

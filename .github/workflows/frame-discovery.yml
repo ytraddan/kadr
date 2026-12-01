@@ -23,7 +23,7 @@ jobs:
           node-version: 20
       - name: Find galleries and collect two frame URLs per popular film
         run: |
-          npm run catalog:discover -- --preview --apply
+          npm run catalog:discover -- --apply
       - name: Validate imported catalog
         run: npm run catalog:check
       - name: Commit catalog additions

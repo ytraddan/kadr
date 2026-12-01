@@ -60,7 +60,6 @@ function isImageUrl(value) {
 function extractImages(html) {
   const found = [];
   const seen = new Set();
-
   function add(url, meta = '') {
     url = clean(url).replace(/&amp;/g, '&');
     if (!isImageUrl(url) || blocked.test(meta) || seen.has(url)) return;
@@ -68,7 +67,16 @@ function extractImages(html) {
     seen.add(url);
     found.push(url);
   }
-
+  // Prefer anchor targets: gallery links usually point to the full-size image,
+  // while the nested img src may be only a small thumbnail.
+  for (const match of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = getAttrs('<a ' + match[1] + '>');
+    const inner = match[2] || '';
+    const img = inner.match(/<img\b[^>]*>/i);
+    const imgAttrs = img ? getAttrs(img[0]) : {};
+    const meta = [inner.replace(/<[^>]*>/g, ' '), imgAttrs.alt, imgAttrs.title].join(' ');
+    if (attrs.href) add(attrs.href, meta);
+  }
   for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
     const attrs = getAttrs(match[0]);
     const meta = [attrs.alt, attrs.title, attrs.class, attrs.id].join(' ');
@@ -80,20 +88,13 @@ function extractImages(html) {
       if (candidates.length) add(candidates[candidates.length - 1], meta);
     }
   }
-
-  for (const match of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
-    const attrs = getAttrs('<a ' + match[1] + '>');
-    const inner = match[2] || '';
-    const img = inner.match(/<img\b[^>]*>/i);
-    const meta = [inner.replace(/<[^>]*>/g, ' '), img ? getAttrs(img[0]).alt : ''].join(' ');
-    if (attrs.href) add(attrs.href, meta);
-  }
-
   return found;
 }
 
 function scoreGalleryLink(href, anchorText, movie) {
-  if (!href.startsWith('https://movie-screencaps.com/')) return -1;
+  let host = '';
+  try { host = new URL(href).hostname; } catch (_) { return -1; }
+  if (!host.endsWith('movie-screencaps.com')) return -1;
   if (/\/(category|theme|tag|author|page)\/|[?&]s=|\/movie-directory|\/wp-content\//i.test(href)) return -1;
   const haystack = norm(href + ' ' + anchorText);
   const titleWords = norm(movie.en).split(' ').filter((w) => w.length > 2 && !['the', 'of', 'and'].includes(w));
@@ -105,8 +106,11 @@ function scoreGalleryLink(href, anchorText, movie) {
 }
 
 async function findGallery(movie) {
+  const fallback = 'https://movie-screencaps.com/' + movie.slug + '/';
   const searchUrl = 'https://movie-screencaps.com/?s=' + encodeURIComponent(movie.en + ' ' + movie.year);
-  const search = await fetchHtml(searchUrl);
+  let search;
+  try { search = await fetchHtml(searchUrl); }
+  catch (_) { return fallback; }
   const links = [];
   for (const match of search.html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
     const attrs = getAttrs('<a ' + match[1] + '>');
@@ -117,43 +121,86 @@ async function findGallery(movie) {
     if (score > 0) links.push({ href, anchorText, score });
   }
   links.sort((a, b) => b.score - a.score);
-  if (links.length) return links[0].href;
-  return 'https://movie-screencaps.com/' + movie.slug + '/';
+  return links.length ? links[0].href : fallback;
 }
 
 async function discover(movie) {
   const pageUrl = await findGallery(movie);
-  const pages = [pageUrl, pageUrl.replace(/\/?$/, '/page/2/')];
-  const images = [];
+  const makePage = (n) => pageUrl.replace(/\/?$/, '/page/' + n + '/');
+  // Mid-gallery pages avoid opening logos/credits while keeping frames from
+  // the curated movie-only screencap archive.
+  const pages = [makePage(3), makePage(5), pageUrl, makePage(2)];
+  const pageSets = [];
   const errors = [];
   for (const page of pages) {
     try {
       const result = await fetchHtml(page);
-      images.push(...extractImages(result.html));
+      const images = extractImages(result.html);
+      if (images.length) pageSets.push({ page: result.url, images });
     } catch (error) {
       errors.push(String(error.message || error));
     }
-    if (images.length >= 12) break;
+    if (pageSets.length >= 2 && pageSets.reduce((n, p) => n + p.images.length, 0) >= 12) break;
     await sleep(350);
   }
-  const unique = [...new Set(images)];
-  if (unique.length < 2) {
-    return { ...movie, sourceUrl: pageUrl, imageCount: unique.length, selected: [], errors, status: 'insufficient-images' };
+  const all = [...new Set(pageSets.flatMap((p) => p.images))];
+  if (all.length < 2) {
+    return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected: [], errors, status: 'insufficient-images' };
   }
 
-  // Pick two well-separated screenshots from the curated gallery, not its hero artwork.
-  const indexes = [...new Set([
-    Math.min(unique.length - 1, Math.max(2, Math.floor(unique.length * 0.28))),
-    Math.min(unique.length - 1, Math.max(3, Math.floor(unique.length * 0.76)))
-  ])];
-  const selected = indexes.map((index) => ({
-    url: unique[index],
+  let selectedUrls = [];
+  if (pageSets.length >= 2 && pageSets[0].images.length && pageSets[1].images.length) {
+    const first = pageSets[0].images;
+    const second = pageSets[1].images;
+    selectedUrls = [
+      first[Math.min(first.length - 1, Math.max(2, Math.floor(first.length * 0.34)))],
+      second[Math.min(second.length - 1, Math.max(2, Math.floor(second.length * 0.68)))]
+    ];
+  }
+  if (selectedUrls.length < 2 || selectedUrls[0] === selectedUrls[1]) {
+    const indexes = [
+      Math.min(all.length - 1, Math.max(2, Math.floor(all.length * 0.28))),
+      Math.min(all.length - 1, Math.max(3, Math.floor(all.length * 0.76)))
+    ];
+    selectedUrls = indexes.map((index) => all[index]);
+  }
+  selectedUrls = [...new Set(selectedUrls)].filter(Boolean).slice(0, 2);
+  if (selectedUrls.length < 2) {
+    return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected: [], errors, status: 'insufficient-images' };
+  }
+
+  const selected = selectedUrls.map((url) => ({
+    url,
     sourceUrl: pageUrl,
     attribution: '© ' + movie.studio + ' — frame from ' + movie.en + '; gallery: Movie-Screencaps.com',
     rightsStatus: 'Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified',
     rightsUrl: pageUrl
   }));
-  return { ...movie, sourceUrl: pageUrl, imageCount: unique.length, selected, errors, status: 'needs-visual-check' };
+  return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected, errors, status: 'needs-visual-check' };
+}
+
+function applyCatalog(report) {
+  const catalogPath = path.join(process.cwd(), 'api', '_movies-extra.js');
+  let source = fs.readFileSync(catalogPath, 'utf8');
+  const existingIds = new Set([...source.matchAll(/\bid\s*:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]));
+  const additions = report.films
+    .filter((film) => film.selected && film.selected.length >= 2 && !existingIds.has(film.id))
+    .map((film) => ({
+      id: film.id,
+      title: film.ru,
+      en: film.en,
+      year: film.year,
+      frames: film.selected.slice(0, 2)
+    }));
+  if (!additions.length) return [];
+  const insertion = source.lastIndexOf('];');
+  if (insertion < 0) throw new Error('Cannot find end of api/_movies-extra.js');
+  const before = source.slice(0, insertion).trimEnd();
+  const after = source.slice(insertion);
+  const block = additions.map((record) => JSON.stringify(record, null, 2)).join(',\n');
+  source = before + ',\n' + block + '\n' + after;
+  fs.writeFileSync(catalogPath, source);
+  return additions.map((record) => record.id);
 }
 
 (async () => {
@@ -199,4 +246,9 @@ async function discover(movie) {
     lines.push('- Gallery: ' + film.sourceUrl, '');
   }
   fs.writeFileSync('artifacts/movie-screencaps-discovery.md', lines.join('\n'));
+  if (process.argv.includes('--apply')) {
+    report.addedMovieIds = applyCatalog(report);
+    fs.writeFileSync('artifacts/movie-screencaps-discovery.json', JSON.stringify(report, null, 2));
+    console.log('Added to playable catalog: ' + report.addedMovieIds.length + ' films');
+  }
 })();

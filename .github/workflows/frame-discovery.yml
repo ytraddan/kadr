@@ -1,11 +1,11 @@
-name: Bulk frame discovery
+name: Movie screencap discovery
 
 on:
   workflow_dispatch:
   push:
     branches: [feature/special-rounds-movie-catalog]
     paths:
-      - 'scripts/discover-openverse-frames.js'
+      - 'scripts/discover-movie-screencaps.js'
       - '.github/workflows/frame-discovery.yml'
 
 permissions:
@@ -20,12 +20,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Search Openverse and Wikimedia Commons
+      - name: Find galleries and collect two frame URLs per popular film
         run: npm run catalog:discover
       - name: Upload discovery report
         uses: actions/upload-artifact@v4
         with:
-          name: kadr-frame-discovery
-          path: artifacts/frame-discovery.*
+          name: kadr-movie-screencaps
+          path: artifacts/movie-screencaps-discovery.*
           if-no-files-found: error
           retention-days: 14

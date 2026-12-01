@@ -86,7 +86,6 @@ function variants(m) {
   const out = new Set();
   for (const t of [m.ru, m.en, ...(m.aliases || [])]) {
     out.add(norm(t));
-    if (t.includes(':')) out.add(norm(t.split(':')[0]));
   }
   out.delete('');
   return out;
@@ -96,6 +95,8 @@ function isCorrect(guess, m) {
   if (g.length < 2) return false;
   for (const v of variants(m)) {
     if (g === v) return true;
+    const hasSequelNumber = /(?:^|\\s)\\d+$/.test(g) || /(?:^|\\s)\\d+$/.test(v);
+    if (hasSequelNumber) continue;
     const r = ratio(g, v);
     if (v.length >= 5 && r >= 0.82) return true;
     if (v.length < 5 && r >= 0.9) return true;

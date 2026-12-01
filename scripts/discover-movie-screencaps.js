@@ -1,4 +1,5 @@
 // Discover real movie frames from the curated Movie-Screencaps galleries.
+// Preview downloads are parallelized and required before records enter the playable catalog.
 // This creates a review report only; it never downloads images or edits the playable catalog.
 const fs = require('node:fs');
 const path = require('node:path');

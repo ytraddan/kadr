@@ -190,10 +190,18 @@ async function discover(movie) {
 async function savePreviews(report) {
   const previewDir = path.join(process.cwd(), 'artifacts', 'previews');
   fs.mkdirSync(previewDir, { recursive: true });
+  const jobs = [];
   for (const film of report.films) {
     const reviewFrames = [...(film.selected || []), ...(film.candidates || [])];
     for (let index = 0; index < reviewFrames.length; index++) {
-      const frame = reviewFrames[index];
+      jobs.push({ film, frame: reviewFrames[index], index });
+    }
+  }
+  let cursor = 0;
+  async function worker() {
+    while (cursor < jobs.length) {
+      const job = jobs[cursor++];
+      const { film, frame, index } = job;
       try {
         const response = await fetch(frame.url, {
           headers: { 'User-Agent': 'Mozilla/5.0 (compatible; KadrCatalogReview/1.0)', 'Referer': film.sourceUrl },
@@ -215,6 +223,7 @@ async function savePreviews(report) {
       }
     }
   }
+  await Promise.all(Array.from({ length: 5 }, () => worker()));
 }
 
 function applyCatalog(report) {

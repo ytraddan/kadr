@@ -290,7 +290,525 @@ module.exports = [
         "attribution": "(c) copyright Blender Foundation | www.bigbuckbunny.org"
       }
     ]
-  }
-
-
+  },
+{
+  "id": "m115",
+  "ru": "Терминатор",
+  "en": "The Terminator",
+  "aliases": [
+    "Терминатор",
+    "The Terminator"
+  ],
+  "year": 1984,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/198/4-terminator/full/terminator-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/the-terminator-1984/",
+      "attribution": "© Orion Pictures — frame from The Terminator; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/the-terminator-1984/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/198/4-terminator/full/terminator-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/the-terminator-1984/",
+      "attribution": "© Orion Pictures — frame from The Terminator; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/the-terminator-1984/"
+    }
+  ]
+},
+{
+  "id": "m116",
+  "ru": "Охотники за привидениями",
+  "en": "Ghostbusters",
+  "aliases": [
+    "Охотники за привидениями",
+    "Ghostbusters"
+  ],
+  "year": 1984,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/198/4-ghostbusters/full/ghostbusters84-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/ghostbusters-1984/",
+      "attribution": "© Columbia Pictures — frame from Ghostbusters; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/ghostbusters-1984/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/198/4-ghostbusters/full/ghostbusters84-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/ghostbusters-1984/",
+      "attribution": "© Columbia Pictures — frame from Ghostbusters; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/ghostbusters-1984/"
+    }
+  ]
+},
+{
+  "id": "m117",
+  "ru": "Матрица",
+  "en": "The Matrix",
+  "aliases": [
+    "Матрица",
+    "The Matrix"
+  ],
+  "year": 1999,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/4k-9-matrix/full/matrix4k-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/the-matrix-1999-4k/",
+      "attribution": "© Warner Bros. — frame from The Matrix; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/the-matrix-1999-4k/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/4k-9-matrix/full/matrix4k-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/the-matrix-1999-4k/",
+      "attribution": "© Warner Bros. — frame from The Matrix; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/the-matrix-1999-4k/"
+    }
+  ]
+},
+{
+  "id": "m118",
+  "ru": "Один дома",
+  "en": "Home Alone",
+  "aliases": [
+    "Один дома",
+    "Home Alone"
+  ],
+  "year": 1990,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/0-homealone/full/homealone-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/home-alone-1990/",
+      "attribution": "© 20th Century Fox — frame from Home Alone; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/home-alone-1990/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/0-homealone/full/homealone-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/home-alone-1990/",
+      "attribution": "© 20th Century Fox — frame from Home Alone; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/home-alone-1990/"
+    }
+  ]
+},
+{
+  "id": "m119",
+  "ru": "День независимости",
+  "en": "Independence Day",
+  "aliases": [
+    "День независимости",
+    "Independence Day"
+  ],
+  "year": 1996,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/6-independenceday/full/independenceday-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/independence-day-1996/",
+      "attribution": "© 20th Century Fox — frame from Independence Day; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/independence-day-1996/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/6-independenceday/full/independenceday-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/independence-day-1996/",
+      "attribution": "© 20th Century Fox — frame from Independence Day; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/independence-day-1996/"
+    }
+  ]
+},
+{
+  "id": "m120",
+  "ru": "Мумия",
+  "en": "The Mummy",
+  "aliases": [
+    "Мумия",
+    "The Mummy"
+  ],
+  "year": 1999,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/9-the-mummy/full/the-mummy-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/mummy-1999/",
+      "attribution": "© Universal Pictures — frame from The Mummy; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/mummy-1999/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/9-the-mummy/full/the-mummy-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/mummy-1999/",
+      "attribution": "© Universal Pictures — frame from The Mummy; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/mummy-1999/"
+    }
+  ]
+},
+{
+  "id": "m121",
+  "ru": "Спасти рядового Райана",
+  "en": "Saving Private Ryan",
+  "aliases": [
+    "Спасти рядового Райана",
+    "Saving Private Ryan"
+  ],
+  "year": 1998,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/8-saving-private-ryan/full/saving-private-ryan-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/saving-private-ryan-1998/",
+      "attribution": "© DreamWorks Pictures / Paramount Pictures — frame from Saving Private Ryan; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/saving-private-ryan-1998/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/8-saving-private-ryan/full/saving-private-ryan-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/saving-private-ryan-1998/",
+      "attribution": "© DreamWorks Pictures / Paramount Pictures — frame from Saving Private Ryan; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/saving-private-ryan-1998/"
+    }
+  ]
+},
+{
+  "id": "m122",
+  "ru": "Железный человек",
+  "en": "Iron Man",
+  "aliases": [
+    "Железный человек",
+    "Iron Man"
+  ],
+  "year": 2008,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/200/8-iron-man1/full/iron-man1-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/iron-man-2008/",
+      "attribution": "© Marvel Studios / Paramount Pictures — frame from Iron Man; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/iron-man-2008/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/200/8-iron-man1/full/iron-man1-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/iron-man-2008/",
+      "attribution": "© Marvel Studios / Paramount Pictures — frame from Iron Man; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/iron-man-2008/"
+    }
+  ]
+},
+{
+  "id": "m123",
+  "ru": "Марсианин",
+  "en": "The Martian",
+  "aliases": [
+    "Марсианин",
+    "The Martian"
+  ],
+  "year": 2015,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/5-the-martian/full/the-martian-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/the-martian-2015/",
+      "attribution": "© 20th Century Fox — frame from The Martian; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/the-martian-2015/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/5-the-martian/full/the-martian-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/the-martian-2015/",
+      "attribution": "© 20th Century Fox — frame from The Martian; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/the-martian-2015/"
+    }
+  ]
+},
+{
+  "id": "m124",
+  "ru": "Человек-паук: Нет пути домой",
+  "en": "Spider-Man: No Way Home",
+  "aliases": [
+    "Человек-паук: Нет пути домой",
+    "Spider-Man: No Way Home"
+  ],
+  "year": 2021,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/202/1-spidermandnowayhome/full/spidermannoway-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/spider-man-no-way-home-2021/",
+      "attribution": "© Sony Pictures / Marvel Studios — frame from Spider-Man: No Way Home; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/spider-man-no-way-home-2021/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/202/1-spidermandnowayhome/full/spidermannoway-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/spider-man-no-way-home-2021/",
+      "attribution": "© Sony Pictures / Marvel Studios — frame from Spider-Man: No Way Home; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/spider-man-no-way-home-2021/"
+    }
+  ]
+},
+{
+  "id": "m125",
+  "ru": "Дюна: Часть вторая",
+  "en": "Dune: Part Two",
+  "aliases": [
+    "Дюна: Часть вторая",
+    "Dune: Part Two"
+  ],
+  "year": 2024,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/202/4-dune-part-two-4k/full/dune-part-two-4k-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/dune-part-two-2024-4k/",
+      "attribution": "© Warner Bros. — frame from Dune: Part Two; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/dune-part-two-2024-4k/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/202/4-dune-part-two-4k/full/dune-part-two-4k-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/dune-part-two-2024-4k/",
+      "attribution": "© Warner Bros. — frame from Dune: Part Two; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/dune-part-two-2024-4k/"
+    }
+  ]
+},
+{
+  "id": "m126",
+  "ru": "Крик",
+  "en": "Scream",
+  "aliases": [
+    "Крик",
+    "Scream"
+  ],
+  "year": 1996,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/6-scream/full/scream-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/scream-1996/",
+      "attribution": "© Dimension Films — frame from Scream; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/scream-1996/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/6-scream/full/scream-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/scream-1996/",
+      "attribution": "© Dimension Films — frame from Scream; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/scream-1996/"
+    }
+  ]
+},
+{
+  "id": "m127",
+  "ru": "Один дома 2: Затерянный в Нью-Йорке",
+  "en": "Home Alone 2: Lost in New York",
+  "aliases": [
+    "Один дома 2: Затерянный в Нью-Йорке",
+    "Home Alone 2: Lost in New York"
+  ],
+  "year": 1992,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/2-homealone2/full/homealone2-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/home-alone-2-lost-in-new-york-1992/",
+      "attribution": "© 20th Century Fox — frame from Home Alone 2: Lost in New York; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/home-alone-2-lost-in-new-york-1992/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/2-homealone2/full/homealone2-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/home-alone-2-lost-in-new-york-1992/",
+      "attribution": "© 20th Century Fox — frame from Home Alone 2: Lost in New York; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/home-alone-2-lost-in-new-york-1992/"
+    }
+  ]
+},
+{
+  "id": "m128",
+  "ru": "Аполлон 13",
+  "en": "Apollo 13",
+  "aliases": [
+    "Аполлон 13",
+    "Apollo 13"
+  ],
+  "year": 1995,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/5-apollo-13/full/apollo-13-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/apollo-13-1995/",
+      "attribution": "© Universal Pictures — frame from Apollo 13; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/apollo-13-1995/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/5-apollo-13/full/apollo-13-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/apollo-13-1995/",
+      "attribution": "© Universal Pictures — frame from Apollo 13; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/apollo-13-1995/"
+    }
+  ]
+},
+{
+  "id": "m129",
+  "ru": "Остин Пауэрс: Человек-загадка международного масштаба",
+  "en": "Austin Powers: International Man of Mystery",
+  "aliases": [
+    "Остин Пауэрс: Человек-загадка международного масштаба",
+    "Austin Powers: International Man of Mystery"
+  ],
+  "year": 1997,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/7-austinpowers/full/austinpowers-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/austin-powers-international-man-of-mystery-1997/",
+      "attribution": "© New Line Cinema — frame from Austin Powers: International Man of Mystery; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/austin-powers-international-man-of-mystery-1997/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/7-austinpowers/full/austinpowers-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/austin-powers-international-man-of-mystery-1997/",
+      "attribution": "© New Line Cinema — frame from Austin Powers: International Man of Mystery; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/austin-powers-international-man-of-mystery-1997/"
+    }
+  ]
+},
+{
+  "id": "m130",
+  "ru": "Джуманджи",
+  "en": "Jumanji",
+  "aliases": [
+    "Джуманджи",
+    "Jumanji"
+  ],
+  "year": 1995,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/5-jumanji/full/jumani-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/jumanji-1995/",
+      "attribution": "© TriStar Pictures — frame from Jumanji; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/jumanji-1995/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/199/5-jumanji/full/jumani-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/jumanji-1995/",
+      "attribution": "© TriStar Pictures — frame from Jumanji; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/jumanji-1995/"
+    }
+  ]
+},
+{
+  "id": "m131",
+  "ru": "Гарри Поттер и философский камень",
+  "en": "Harry Potter and the Sorcerer’s Stone",
+  "aliases": [
+    "Гарри Поттер и философский камень",
+    "Harry Potter and the Sorcerer’s Stone"
+  ],
+  "year": 2001,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/200/1-harry-potter1/full/harry-potter1-disneyscreencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/harry-potter-and-the-sorcerers-stone-2001/",
+      "attribution": "© Warner Bros. — frame from Harry Potter and the Sorcerer’s Stone; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/harry-potter-and-the-sorcerers-stone-2001/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/200/1-harry-potter1/full/harry-potter1-disneyscreencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/harry-potter-and-the-sorcerers-stone-2001/",
+      "attribution": "© Warner Bros. — frame from Harry Potter and the Sorcerer’s Stone; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/harry-potter-and-the-sorcerers-stone-2001/"
+    }
+  ]
+},
+{
+  "id": "m132",
+  "ru": "Тёмный рыцарь: Возрождение легенды",
+  "en": "The Dark Knight Rises",
+  "aliases": [
+    "Тёмный рыцарь: Возрождение легенды",
+    "The Dark Knight Rises"
+  ],
+  "year": 2012,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/2-dark-knight-rises/full/dark-knight-rises-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/dark-knight-rises-2012/",
+      "attribution": "© Warner Bros. — frame from The Dark Knight Rises; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/dark-knight-rises-2012/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/2-dark-knight-rises/full/dark-knight-rises-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/dark-knight-rises-2012/",
+      "attribution": "© Warner Bros. — frame from The Dark Knight Rises; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/dark-knight-rises-2012/"
+    }
+  ]
+},
+{
+  "id": "m133",
+  "ru": "Великий Гэтсби",
+  "en": "The Great Gatsby",
+  "aliases": [
+    "Великий Гэтсби",
+    "The Great Gatsby"
+  ],
+  "year": 2013,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/3-great-gatsby/full/great-gatsby-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/great-gatsby-2013/",
+      "attribution": "© Warner Bros. — frame from The Great Gatsby; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/great-gatsby-2013/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/3-great-gatsby/full/great-gatsby-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/great-gatsby-2013/",
+      "attribution": "© Warner Bros. — frame from The Great Gatsby; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/great-gatsby-2013/"
+    }
+  ]
+},
+{
+  "id": "m134",
+  "ru": "Балбесы",
+  "en": "The Goonies",
+  "aliases": [
+    "Балбесы",
+    "The Goonies"
+  ],
+  "year": 1985,
+  "frames": [
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/198/4k-goonies/full/4k-goonies-movie-screencaps.com-422.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/the-goonies-1985-4k/",
+      "attribution": "© Warner Bros. — frame from The Goonies; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/the-goonies-1985-4k/"
+    },
+    {
+      "url": "https://i0.wp.com/imgs.screencaps.us/198/4k-goonies/full/4k-goonies-movie-screencaps.com-501.jpg?ssl=1",
+      "sourceUrl": "https://movie-screencaps.com/the-goonies-1985-4k/",
+      "attribution": "© Warner Bros. — frame from The Goonies; gallery: Movie-Screencaps.com",
+      "rightsStatus": "Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified",
+      "rightsUrl": "https://movie-screencaps.com/the-goonies-1985-4k/"
+    }
+  ]
+}
 ];

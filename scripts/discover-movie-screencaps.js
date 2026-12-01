@@ -98,8 +98,9 @@ function scoreGalleryLink(href, anchorText, movie) {
   if (/\/(category|theme|tag|author|page)\/|[?&]s=|\/movie-directory|\/wp-content\//i.test(href)) return -1;
   const haystack = norm(href + ' ' + anchorText);
   const titleWords = norm(movie.en).split(' ').filter((w) => w.length > 2 && !['the', 'of', 'and'].includes(w));
-  let score = titleWords.filter((word) => haystack.includes(word)).length * 4;
-  if (haystack.includes(String(movie.year))) score += 10;
+  const hits = titleWords.filter((word) => haystack.includes(word)).length;
+  if (!haystack.includes(String(movie.year)) || hits < Math.max(1, Math.ceil(titleWords.length * 0.7))) return -1;
+  let score = hits * 4 + 10;
   if (anchorText.toLowerCase().includes(movie.en.toLowerCase())) score += 12;
   if (/\/page\/\d+\/?$/.test(href)) score -= 20;
   return score;
@@ -230,7 +231,7 @@ function applyCatalog(report) {
     '',
     'Сформировано: ' + report.generatedAt,
     '',
-    '> Кандидаты из галерей скриншотов. Перед добавлением обязательна визуальная проверка. Архив указывает некоммерческое использование для развлечения и образования; это не лицензия киностудии.',
+    '> Два кадра из середины каждой галереи добавляются только в PR-предпросмотр. Перед слиянием обязательна визуальная проверка. Архив указывает некоммерческое использование для развлечения и образования; это не лицензия киностудии.',
     '',
     '| Фильм | Год | Найдено изображений | Статус |',
     '|---|---:|---:|---|'

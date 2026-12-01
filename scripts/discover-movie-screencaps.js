@@ -119,7 +119,7 @@ async function discover(movie) {
   const makePage = (n) => pageUrl.replace(/\/?$/, '/page/' + n + '/');
   // Mid-gallery pages avoid opening logos/credits while keeping frames from
   // the curated movie-only screencap archive.
-  const pages = [makePage(3), makePage(5)];
+  const pages = [makePage(3)];
   const pageSets = [];
   const errors = [];
   for (const page of pages) {
@@ -245,17 +245,23 @@ function applyCatalog(report) {
     films: []
   };
 
-  for (const movie of movies) {
-    try {
-      const result = await discover(movie);
-      report.films.push(result);
-      console.log(movie.en + ': ' + result.imageCount + ' image URLs — ' + result.status);
-    } catch (error) {
-      report.films.push({ ...movie, imageCount: 0, selected: [], errors: [String(error.message || error)], status: 'discovery-error' });
-      console.log(movie.en + ': ERROR ' + String(error.message || error));
+  let cursor = 0;
+  async function discoveryWorker() {
+    while (cursor < movies.length) {
+      const movie = movies[cursor++];
+      try {
+        const result = await discover(movie);
+        report.films.push(result);
+        console.log(movie.en + ': ' + result.imageCount + ' image URLs — ' + result.status);
+      } catch (error) {
+        report.films.push({ ...movie, imageCount: 0, selected: [], errors: [String(error.message || error)], status: 'discovery-error' });
+        console.log(movie.en + ': ERROR ' + String(error.message || error));
+      }
+      await sleep(300);
     }
-    await sleep(700);
   }
+  await Promise.all(Array.from({ length: 4 }, () => discoveryWorker()));
+  report.films.sort((a, b) => a.id.localeCompare(b.id));
 
   fs.mkdirSync(path.join(process.cwd(), 'artifacts'), { recursive: true });
   fs.writeFileSync('artifacts/movie-screencaps-discovery.json', JSON.stringify(report, null, 2));

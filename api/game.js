@@ -141,8 +141,8 @@ async function ensureCatalog() {
     }
     const pages = Array.from({ length: 25 }, (_, i) => i + 1);
     const batches = [];
-    for (let i = 0; i < pages.length; i += 5) {
-      const group = await Promise.all(pages.slice(i, i + 5).map(async (page) => {
+    for (let i = 0; i < pages.length; i += 25) {
+      const group = await Promise.all(pages.slice(i, i + 25).map(async (page) => {
         const url = new URL('https://api.themoviedb.org/3/discover/movie');
         url.searchParams.set('include_adult', 'false');
         url.searchParams.set('include_video', 'false');
@@ -160,8 +160,8 @@ async function ensureCatalog() {
     const extra = [];
     for (const movie of batches) {
       if (!movie || !movie.id || existing.has('tmdb-' + movie.id)) continue;
-      const image = movie.backdrop_path || movie.poster_path;
-      if (!image) continue;
+      const images = [movie.backdrop_path, movie.poster_path].filter(Boolean);
+      if (!images.length) continue;
       const year = Number(String(movie.release_date || '').slice(0, 4));
       if (!year) continue;
       const ru = String(movie.title || movie.original_title || '').trim();
@@ -169,7 +169,7 @@ async function ensureCatalog() {
       if (!ru || !en) continue;
       const item = {
         id: 'tmdb-' + movie.id, ru, en, aliases: [en, movie.title].filter(Boolean),
-        year, frames: ['https://image.tmdb.org/t/p/w1280' + image],
+        year, frames: images.map((path) => 'https://image.tmdb.org/t/p/w1280' + path),
       };
       existing.add(item.id);
       extra.push(item);

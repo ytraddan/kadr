@@ -271,3 +271,13 @@ main{padding:clamp(16px,3vw,32px) clamp(16px,4vw,40px) 48px;max-width:1280px;mar
 .clue-facts p{display:grid;gap:5px;margin:0;padding:13px 16px;border:1px solid var(--line-2);border-radius:var(--radius-sm);background:oklch(1 0 0 / .045)}
 .clue-facts b{color:var(--accent);font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase}
 .clue-facts span{font:600 var(--t-md) var(--font-s)}
+
+
+/* Special-round cards must grow with their content on narrow screens */
+.frame:has(.clue-copy){aspect-ratio:auto;min-height:0;height:auto;padding:18px 0;overflow:hidden}
+.clue-copy{position:relative;inset:auto;width:100%;min-width:0;overflow:visible;justify-content:center;padding:clamp(20px,4vw,36px)}
+.clue-copy h2{max-width:720px;margin-inline:auto;font-size:clamp(21px,4vw,30px);line-height:1.16;overflow-wrap:anywhere}
+.clue-copy .clue-instruction{line-height:1.45}
+.clue-copy .clue-main{font-size:clamp(17px,2.4vw,23px);line-height:1.4;overflow-wrap:anywhere}
+.clue-cast span{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:560px){.frame:has(.clue-copy){padding:12px 0}.clue-copy{padding:18px 16px;gap:12px}.clue-copy h2{font-size:22px}.clue-copy .clue-instruction{font-size:14px}.clue-cast{gap:8px}.clue-cast span{font-size:13px}}

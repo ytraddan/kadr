@@ -102,7 +102,7 @@ function scoreGalleryLink(href, anchorText, movie) {
   const hits = titleWords.filter((word) => haystack.includes(word)).length;
   if (!haystack.includes(String(movie.year)) || hits < Math.max(1, Math.ceil(titleWords.length * 0.7))) return -1;
   let score = hits * 4 + 10;
-  const normalizedPath = new URL(href).pathname.replace(/^\\/|\\/$/g, '');
+  const normalizedPath = new URL(href).pathname.replace(/^\/|\/$/g, '');
   if (normalizedPath === movie.slug) score += 100;
   if (anchorText.toLowerCase().includes(movie.en.toLowerCase())) score += 12;
   if (/\/page\/\d+\/?$/.test(href)) score -= 20;

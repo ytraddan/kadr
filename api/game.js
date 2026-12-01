@@ -252,7 +252,7 @@ async function route(method, parts, body, query) {
     await saveRoom(r);
     return { code, token };
   }
-  if (parts[0] === 'health') return { ok: true, movies: MOVIES.length, imageMovies: IMAGE_MOVIES.length, frames: IMAGE_MOVIES.reduce((n, m) => n + m.frames.length, 0), storage: R_URL ? 'redis' : 'memory' };
+  if (parts[0] === 'health') return { ok: true, movies: MOVIES.length, imageMovies: IMAGE_MOVIES.length, frames: IMAGE_MOVIES.reduce((n, m) => n + m.frames.length, 0), remoteFrames: IMAGE_MOVIES.reduce((n, m) => n + m.frames.filter((f) => f && typeof f === 'object' && typeof f.url === 'string').length, 0), storage: R_URL ? 'redis' : 'memory' };
   if (parts[0] !== 'rooms' || !parts[1]) throw httpErr(404, 'Не найдено');
   const code = parts[1].toUpperCase();
   const action = parts[2] || '';

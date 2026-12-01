@@ -2,6 +2,16 @@ name: Movie screencap discovery
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/special-rounds-movie-catalog]
+    paths:
+      - 'scripts/discover-movie-screencaps.js'
+      - '.github/workflows/frame-discovery.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/discover-movie-screencaps.js'
+      - '.github/workflows/frame-discovery.yml'
 
 permissions:
   contents: write

@@ -46,7 +46,7 @@ const films = [
   ['Barbie', 2023]
 ];
 
-const blocked = /\b(poster|logo|title.?card|title.?screen|credits?|cover|wallpaper|banner|promo|promotional|dvd|blu.?ray|soundtrack|book.?cover|fan.?art)\b/i;
+const blocked = /\b(poster|logo|title.?card|title.?screen|credits?|cover|wallpaper|banner|promo|promotional|dvd|blu.?ray|soundtrack|book.?cover|fan.?art|making of|behind.?the.?scenes|on.?set|choreography|cosplay|toy|figure|figurine|review|premiere|screening|merchandise|arcade|ride|concert|band|book|magazine|interview|press.?kit|contaminated)\b/i;
 const stripHtml = (s = '') => String(s).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 const norm = (s = '') => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -58,9 +58,11 @@ async function getJson(url) {
 function titleMatch(title, film) {
   const a = norm(title), b = norm(film);
   if (!a || !b) return false;
-  if (a.includes(b) || b.includes(a)) return true;
-  const words = b.split(' ').filter((w) => w.length > 2);
-  return words.length >= 2 && words.filter((w) => a.includes(w)).length >= Math.min(2, words.length);
+  const ignored = new Set(['the', 'a', 'an', 'of', 'and', 'to', 'in']);
+  const words = b.split(' ').filter((w) => w.length > 2 && !ignored.has(w));
+  if (words.length < 2) return a.includes(b);
+  const hits = words.filter((w) => a.split(' ').includes(w)).length;
+  return hits >= Math.max(2, Math.ceil(words.length * 0.8));
 }
 function rejectReason(title, tags = '') {
   const text = title + ' ' + tags;
@@ -73,6 +75,8 @@ async function openverseSearch(film) {
   u.searchParams.set('license', 'cc0,pdm,by,by-sa,by-nc,by-nc-sa');
   u.searchParams.set('filter_dead', 'true');
   u.searchParams.set('mature', 'false');
+  u.searchParams.set('category', 'photograph');
+  u.searchParams.set('extension', 'jpg,jpeg,png,webp');
   const data = await getJson(u);
   return (data.results || []).map((r) => {
     const tags = (r.tags || []).map((t) => t.name).join(' ');
@@ -85,7 +89,7 @@ async function openverseSearch(film) {
       license: r.license, licenseVersion: r.license_version,
       licenseUrl: r.license_url, attribution: stripHtml(r.attribution || ''),
       width: r.width, height: r.height, tags,
-      match: titleMatch(title + ' ' + tags, film),
+      match: titleMatch(title, film),
       rejected
     };
   }).filter((r) => r.match && !r.rejected && r.imageUrl && r.sourceUrl && r.licenseUrl);
@@ -98,37 +102,46 @@ async function commonsSearch(film) {
   u.searchParams.set('gsrnamespace', '6');
   u.searchParams.set('gsrlimit', '20');
   u.searchParams.set('prop', 'imageinfo');
-  u.searchParams.set('iiprop', 'url|extmetadata');
+  u.searchParams.set('iiprop', 'url|extmetadata|mime');
   u.searchParams.set('iiurlwidth', '900');
   u.searchParams.set('format', 'json');
-  const data = await getJson(u);
+  let data;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try { data = await getJson(u); break; }
+    catch (e) {
+      if (!String(e.message).includes('HTTP 429') || attempt === 3) throw e;
+      await sleep(3000 * (attempt + 1));
+    }
+  }
   return Object.values(data.query?.pages || {}).map((p) => {
     const ii = p.imageinfo?.[0] || {};
     const meta = ii.extmetadata || {};
     const title = stripHtml(p.title || '');
     const artist = stripHtml(meta.Artist?.value || '');
     const credit = stripHtml(meta.Credit?.value || '');
+    const description = stripHtml(meta.ImageDescription?.value || '');
     const license = stripHtml(meta.LicenseShortName?.value || '');
     const licenseUrl = meta.LicenseUrl?.value || '';
-    const rejected = rejectReason(title + ' ' + credit);
+    const rejected = rejectReason(title + ' ' + credit + ' ' + description);
     return {
       provider: 'Wikimedia Commons',
       title, creator: artist, imageUrl: ii.thumburl || ii.url,
       sourceUrl: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(p.title).replace(/%3A/g, ':').replace(/%20/g, '_'),
       license, licenseUrl, attribution: credit || artist,
-      width: ii.width, height: ii.height,
-      match: titleMatch(title + ' ' + credit, film),
+      width: ii.width, height: ii.height, mime: ii.mime, description,
+      match: titleMatch(title, film),
       rejected
     };
-  }).filter((r) => r.match && !r.rejected && r.imageUrl && r.sourceUrl && r.license && r.licenseUrl && r.attribution);
+  }).filter((r) => r.match && !r.rejected && /^image\/(jpeg|png|webp)$/.test(r.mime || '') && r.imageUrl && r.sourceUrl && r.license && r.licenseUrl && r.attribution);
 }
 (async () => {
-  const report = { generatedAt: new Date().toISOString(), minimumFramesPerFilm: 2, note: 'Discovery shortlist only. Visual inspection and independent license verification are mandatory; nothing is imported automatically.', films: [] };
+  const report = { generatedAt: new Date().toISOString(), minimumFramesPerFilm: 2, note: 'High-precision shortlist only. Film title must appear in image title; BTS, merchandise, posters, logos, credits, and non-image files are filtered. Visual inspection and license verification are still mandatory; nothing is imported automatically.', films: [] };
   for (const [title, year] of films) {
     const item = { title, year, candidates: [], errors: [] };
     try { item.candidates.push(...await openverseSearch(title)); } catch (e) { item.errors.push('Openverse: ' + e.message); }
-    await sleep(350);
+    await sleep(1000);
     try { item.candidates.push(...await commonsSearch(title)); } catch (e) { item.errors.push('Commons: ' + e.message); }
+    await sleep(2200);
     const seen = new Set();
     item.candidates = item.candidates.filter((r) => {
       const key = r.imageUrl;

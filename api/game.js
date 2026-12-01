@@ -2,8 +2,8 @@
 const crypto = require('crypto');
 const BASE_MOVIES = require('./_movies.js');
 const EXTRA_MOVIES = require('./_movies-extra.js');
-const MOVIES = [...BASE_MOVIES, ...EXTRA_MOVIES];
-const IMAGE_MOVIES = MOVIES.filter((m) => Array.isArray(m.frames) && m.frames.length > 0);
+const MOVIES = [...BASE_MOVIES, ...EXTRA_MOVIES].filter((m) => Array.isArray(m.frames) && m.frames.length > 0);
+const IMAGE_MOVIES = MOVIES;
 const CLUES = require('./_clues.js');
 
 const REVEAL_SEC = 6;
@@ -124,7 +124,6 @@ function playerByToken(r, token) {
 const online = (p) => now() - p.seen < 8;
 const byId = (id) => MOVIES.find((m) => m.id === id);
 
-// Keep the API Read Access Token on the server. Cache the expanded catalog in Redis for 12 hours.
 // ---------- game flow ----------
 function makeGamePlan(rounds) {
   const specialCount = Math.min(4, Math.floor(rounds / 5));

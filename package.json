@@ -1,1 +1,10 @@
-{ "name": "kadr", "private": true, "engines": { "node": ">=18" } }
+{
+  "name": "kadr",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "catalog:check": "node scripts/validate-catalog.js"
+  }
+}

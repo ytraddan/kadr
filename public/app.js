@@ -278,7 +278,7 @@
           <div class="timer"><div class="timer-fill" id="timerFill" style="transform:scaleX(${st.phase === 'round' ? 1 : 0})"></div></div>
           <figure class="frame ${st.phase === 'reveal' ? 'revealed' : ''}">
             ${(st.kind || "image") === "image" ? `<img id="frameImg" src="${frameUrl(st.frame)}" alt="Кадр из фильма — угадайте, из какого" data-testid="img-frame">` : `<div class="clue-copy"><span class="eyebrow">Специальный раунд</span>${st.kind === "plot" ? `<p>${esc(st.clue?.plot || "Угадайте фильм по описанию")}</p>` : st.kind === "cast" ? `<p class="clue-cast">${(st.clue?.cast || []).map((name) => `<span>${esc(name)}</span>`).join("")}</p>` : `<p><b>Режиссёр:</b> ${esc(st.clue?.director || "—")}</p><p><b>Жанры:</b> ${esc((st.clue?.genres || []).join(" · "))}</p>`}</div>`}
-            <div class="frame-skel" aria-hidden="true"></div>
+            ${(st.kind || "image") === "image" ? '<div class="frame-skel" aria-hidden="true"></div>' : ""}
             <span class="hint ${st.hint ? 'show' : ''}" id="hint" data-testid="text-hint">${esc(st.hint || '')}</span>
             ${rv ? `<figcaption class="answer" data-testid="text-answer"><span class="eyebrow">Это был фильм</span><strong>${esc(rv.ru)}</strong><span>${esc(rv.en !== rv.ru ? rv.en + ' · ' : '')}${rv.year}</span></figcaption>` : ''}
           </figure>

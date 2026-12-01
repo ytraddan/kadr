@@ -260,5 +260,14 @@ main{padding:clamp(16px,3vw,32px) clamp(16px,4vw,40px) 48px;max-width:1280px;mar
 @media(max-width:600px){.clue-copy{padding:18px}.clue-copy>p{font-size:18px}.clue-cast span{padding:7px 10px;font-size:12px}}
 
 
-/* TMDB attribution */
-.credits{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:22px 16px 30px;color:var(--faint);font-size:var(--t-xs);text-align:center}.credits a{color:var(--muted);font-weight:700;text-decoration:none}.credits a:hover{text-decoration:underline}
+
+
+/* Clear instructions for special rounds */
+.clue-copy{gap:12px}
+.clue-copy h2{margin:0;font-family:var(--font-d);font-size:clamp(20px,3vw,32px);line-height:1.2;text-wrap:balance}
+.clue-copy .clue-instruction{font:500 var(--t-sm) var(--font-s);color:var(--muted);max-width:620px}
+.clue-copy .clue-main{padding:clamp(14px,3vw,24px);border:1px solid var(--line-2);border-radius:var(--radius-sm);background:oklch(1 0 0 / .045)}
+.clue-facts{display:grid;gap:10px;width:min(100%,560px);margin:0 auto}
+.clue-facts p{display:grid;gap:5px;margin:0;padding:13px 16px;border:1px solid var(--line-2);border-radius:var(--radius-sm);background:oklch(1 0 0 / .045)}
+.clue-facts b{color:var(--accent);font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase}
+.clue-facts span{font:600 var(--t-md) var(--font-s)}

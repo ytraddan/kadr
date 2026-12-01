@@ -111,22 +111,7 @@ function scoreGalleryLink(href, anchorText, movie) {
 }
 
 async function findGallery(movie) {
-  const fallback = 'https://movie-screencaps.com/' + movie.slug + '/';
-  const searchUrl = 'https://movie-screencaps.com/?s=' + encodeURIComponent(movie.en + ' ' + movie.year);
-  let search;
-  try { search = await fetchHtml(searchUrl); }
-  catch (_) { return fallback; }
-  const links = [];
-  for (const match of search.html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
-    const attrs = getAttrs('<a ' + match[1] + '>');
-    if (!attrs.href) continue;
-    const href = new URL(attrs.href, search.url).href;
-    const anchorText = (match[2] || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-    const score = scoreGalleryLink(href, anchorText, movie);
-    if (score > 0) links.push({ href, anchorText, score });
-  }
-  links.sort((a, b) => b.score - a.score);
-  return links.length ? links[0].href : fallback;
+  return 'https://movie-screencaps.com/' + movie.slug + '/';
 }
 
 async function discover(movie) {
@@ -134,7 +119,7 @@ async function discover(movie) {
   const makePage = (n) => pageUrl.replace(/\/?$/, '/page/' + n + '/');
   // Mid-gallery pages avoid opening logos/credits while keeping frames from
   // the curated movie-only screencap archive.
-  const pages = [makePage(3), makePage(5), pageUrl, makePage(2)];
+  const pages = [makePage(3), makePage(5)];
   const pageSets = [];
   const errors = [];
   for (const page of pages) {
@@ -145,8 +130,8 @@ async function discover(movie) {
     } catch (error) {
       errors.push(String(error.message || error));
     }
-    if (pageSets.length >= 2 && pageSets.reduce((n, p) => n + p.images.length, 0) >= 12) break;
-    await sleep(350);
+    if (pageSets.length >= 2) break;
+    await sleep(150);
   }
   const all = [...new Set(pageSets.flatMap((p) => p.images))];
   const fullSize = all.filter((url) => {

@@ -39,7 +39,7 @@
     if (!res.ok) throw new Error((data && data.detail && (typeof data.detail === 'string' ? data.detail : 'Ошибка запроса')) || 'Ошибка сервера');
     return data;
   }
-  const frameUrl = (f) => /^https?:\\/\\//i.test(String(f || '')) ? String(f) : `./frames/${f}`;
+  const frameUrl = (f) => /^https?:\/\//i.test(String(f || '')) ? String(f) : `./frames/${f}`;
   const initials = (n) => n.trim().slice(0, 1).toUpperCase();
   const plural = (n, a, b, c) => {
     const m10 = n % 10, m100 = n % 100;

@@ -17,7 +17,7 @@ const movies = [
   { id: 'm125', ru: 'Властелин колец: Братство кольца', en: 'The Lord of the Rings: The Fellowship of the Ring', year: 2001, studio: 'New Line Cinema', slug: 'lord-rings-fellowship-ring-2001' },
   { id: 'm126', ru: 'Тёмный рыцарь', en: 'The Dark Knight', year: 2008, studio: 'Warner Bros.', slug: 'dark-knight-2008' },
   { id: 'm127', ru: 'Начало', en: 'Inception', year: 2010, studio: 'Warner Bros.', slug: 'inception-2010' },
-  { id: 'm128', ru: 'Аватар', en: 'Avatar', year: 2009, studio: '20th Century Fox', slug: 'avatar-2009' },
+  { id: 'm128', ru: 'Мстители', en: 'The Avengers', year: 2012, studio: 'Marvel Studios', slug: 'the-avengers-2012' },
   { id: 'm129', ru: 'Мстители: Финал', en: 'Avengers: Endgame', year: 2019, studio: 'Marvel Studios', slug: 'avengers-end-game-2019-4k' },
   { id: 'm130', ru: 'Дюна: Часть вторая', en: 'Dune: Part Two', year: 2024, studio: 'Warner Bros.', slug: 'dune-part-two-2024-4k' },
   { id: 'm131', ru: 'Джокер', en: 'Joker', year: 2019, studio: 'Warner Bros.', slug: 'joker-2019' },

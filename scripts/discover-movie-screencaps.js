@@ -26,7 +26,7 @@ const movies = [
   { id: 'm134', ru: 'Человек-паук: Нет пути домой', en: 'Spider-Man: No Way Home', year: 2021, studio: 'Sony Pictures', slug: 'spider-man-no-way-home-2021' }
 ];
 
-const manualFrameNumbers = { m118: [404, 454], m120: [454, 785], m121: [404, 785], m131: [454, 872], m133: [821, 872] };
+const manualFrameNumbers = { m118: [505, 821], m120: [404, 735], m121: [404, 735] };
 const blocked = /\b(poster|logo|title.?card|title.?screen|credits?|cover|wallpaper|banner|promo|promotional|dvd|blu.?ray|soundtrack|book.?cover|fan.?art|making.?of|behind.?the.?scenes|on.?set|choreography|cosplay|toy|figure|figurine|review|premiere|screening|merchandise|press.?kit|avatar|favicon|header|site.?logo)\b/i;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const clean = (s = '') => String(s).replace(/&amp;/g, '&').replace(/&#038;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").trim();
@@ -102,6 +102,8 @@ function scoreGalleryLink(href, anchorText, movie) {
   const hits = titleWords.filter((word) => haystack.includes(word)).length;
   if (!haystack.includes(String(movie.year)) || hits < Math.max(1, Math.ceil(titleWords.length * 0.7))) return -1;
   let score = hits * 4 + 10;
+  const normalizedPath = new URL(href).pathname.replace(/^\\/|\\/$/g, '');
+  if (normalizedPath === movie.slug) score += 100;
   if (anchorText.toLowerCase().includes(movie.en.toLowerCase())) score += 12;
   if (/\/page\/\d+\/?$/.test(href)) score -= 20;
   return score;
@@ -170,7 +172,7 @@ async function discover(movie) {
     return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected: [], errors, status: 'insufficient-images' };
   }
 
-  const needsExtraReview = ['m115', 'm118', 'm120', 'm121', 'm131', 'm133'].includes(movie.id);
+  const needsExtraReview = ['m118', 'm120', 'm121'].includes(movie.id);
   const candidateIndexes = [0.12, 0.26, 0.40, 0.54, 0.68, 0.92].map((ratio) => Math.min(usable.length - 1, Math.floor(usable.length * ratio)));
   const candidates = needsExtraReview
     ? [...new Set(candidateIndexes.map((index) => usable[index]).filter((url) => url && !selectedUrls.includes(url)))].map((url) => ({ url }))

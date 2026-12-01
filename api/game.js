@@ -1,6 +1,7 @@
 // Кадр — серверная логика комнат для Vercel. Состояние хранится в Upstash Redis (REST).
 const crypto = require('crypto');
 const MOVIES = require('./_movies.js');
+const CLUES = require('./_clues.js');
 
 const REVEAL_SEC = 6;
 const MAX_PLAYERS = 6;
@@ -121,10 +122,37 @@ const online = (p) => now() - p.seen < 8;
 const byId = (id) => MOVIES.find((m) => m.id === id);
 
 // ---------- game flow ----------
+function makeGamePlan(rounds) {
+  const specialCount = Math.min(4, Math.floor(rounds / 5));
+  const eligible = shuffle(MOVIES.filter((m) => CLUES[m.id]).map((m) => m.id));
+  const positions = [];
+  const candidates = shuffle(Array.from({ length: rounds }, (_, i) => i).filter((i) => i > 0 && i < rounds - 1));
+  for (const pos of candidates) {
+    if (positions.every((p) => Math.abs(p - pos) > 1)) positions.push(pos);
+    if (positions.length >= Math.min(specialCount, eligible.length)) break;
+  }
+  const deck = new Array(rounds);
+  const roundKinds = new Array(rounds).fill('image');
+  const used = new Set();
+  const types = shuffle(['plot', 'cast', 'credits']);
+  positions.forEach((pos, i) => {
+    const id = eligible.find((candidate) => !used.has(candidate));
+    if (!id) return;
+    used.add(id);
+    deck[pos] = id;
+    roundKinds[pos] = types[i % types.length];
+  });
+  const rest = shuffle(MOVIES.map((m) => m.id).filter((id) => !used.has(id)));
+  for (let i = 0; i < rounds; i++) if (!deck[i]) deck[i] = rest.shift();
+  return { deck, roundKinds };
+}
+
 function startRound(r) {
   r.round += 1;
   const m = byId(r.deck[r.round - 1]);
-  const frame = rnd(m.frames);
+  const kind = (r.roundKinds && r.roundKinds[r.round - 1]) || 'image';
+  const clue = kind === 'image' ? null : CLUES[m.id];
+  const frame = kind === 'image' ? rnd(m.frames) : null;
   let options = null, correctIndex = null;
   if (r.mode === 'options') {
     const others = MOVIES.filter((x) => x.id !== m.id)
@@ -134,7 +162,7 @@ function startRound(r) {
     options = opts.map((o) => o.id);
     correctIndex = options.indexOf(m.id);
   }
-  r.cur = { movie: m.id, frame, options, correctIndex, started: now(), deadline: now() + r.seconds, answers: {} };
+  r.cur = { movie: m.id, kind, clue, frame, options, correctIndex, started: now(), deadline: now() + r.seconds, answers: {} };
   r.phase = 'round';
 }
 function finishRound(r) {
@@ -145,7 +173,7 @@ function finishRound(r) {
   const m = byId(cur.movie);
   const results = {};
   for (const [pid, a] of Object.entries(cur.answers)) results[pid] = { ok: !!a.ok, pts: a.pts || 0 };
-  r.history.push({ frame: cur.frame, ru: m.ru, en: m.en, year: m.year, results });
+  r.history.push({ kind: cur.kind || 'image', frame: cur.frame, ru: m.ru, en: m.en, year: m.year, results });
 }
 function tick(r) {
   const t = now();
@@ -172,7 +200,8 @@ function publicState(r, me) {
   if (r.phase === 'round' || r.phase === 'reveal') {
     const cur = r.cur;
     const m = byId(cur.movie);
-    st.frame = cur.frame; st.deadline = cur.deadline; st.started = cur.started;
+    st.kind = cur.kind || 'image'; st.frame = cur.frame; st.deadline = cur.deadline; st.started = cur.started;
+    if (cur.clue) st.clue = cur.clue;
     if (cur.options) {
       st.options = cur.options.map((id) => { const o = byId(id); return { title: o.ru, sub: o.en !== o.ru ? `${o.en} · ${o.year}` : String(o.year) }; });
     }
@@ -184,7 +213,7 @@ function publicState(r, me) {
     if (r.phase === 'reveal') {
       const results = {};
       for (const [pid, a] of Object.entries(cur.answers)) results[pid] = { ok: !!a.ok, pts: a.pts || 0, choice: a.choice ?? null, text: (a.tries || [null]).slice(-1)[0] };
-      st.reveal = { ru: m.ru, en: m.en, year: m.year, correctIndex: cur.correctIndex, until: r.revealUntil, results };
+      st.reveal = { ru: m.ru, en: m.en, year: m.year, kind: cur.kind || 'image', correctIndex: cur.correctIndex, until: r.revealUntil, results };
     }
   }
   if (r.phase === 'final') {
@@ -260,7 +289,8 @@ async function route(method, parts, body, query) {
         if (me.id !== r.host) throw httpErr(403, 'Начать может только создатель комнаты');
         if (r.phase !== 'lobby' && r.phase !== 'final') throw httpErr(409, 'Игра уже идёт');
         for (const p of r.players) Object.assign(p, { score: 0, streak: 0, best: 0, correct: 0 });
-        r.deck = shuffle(MOVIES.map((m) => m.id)).slice(0, r.rounds);
+        const plan = makeGamePlan(r.rounds);
+        r.deck = plan.deck; r.roundKinds = plan.roundKinds;
         r.round = 0; r.history = [];
         startRound(r);
       } else if (action === 'lobby') {

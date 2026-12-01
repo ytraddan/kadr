@@ -1,0 +1,31 @@
+name: Bulk frame discovery
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/special-rounds-movie-catalog]
+    paths:
+      - 'scripts/discover-openverse-frames.js'
+      - '.github/workflows/frame-discovery.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Search Openverse and Wikimedia Commons
+        run: npm run catalog:discover
+      - name: Upload discovery report
+        uses: actions/upload-artifact@v4
+        with:
+          name: kadr-frame-discovery
+          path: artifacts/frame-discovery.*
+          if-no-files-found: error
+          retention-days: 14

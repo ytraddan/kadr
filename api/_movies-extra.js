@@ -338,4 +338,58 @@ module.exports = [
       }
     ]
   }
+,
+  {
+    "id": "m117",
+    "ru": "Герой",
+    "en": "Hero",
+    "aliases": ["Hero", "Blender Hero"],
+    "year": 2018,
+    "frames": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Hero_-_screenshot-environment_blue.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_-_screenshot-environment_blue.png",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Blender Foundation"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Hero_-_screenshot-hero_blue.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_-_screenshot-hero_blue.png",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Blender Foundation"
+      }
+    ]
+  },
+  {
+    "id": "m118",
+    "ru": "Весна",
+    "en": "Spring",
+    "aliases": ["Spring", "Spring Open Movie"],
+    "year": 2019,
+    "frames": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/SpringOpenMovie-aplha.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SpringOpenMovie-aplha.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Blender Institute"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/SpringOpenMovie-desend.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SpringOpenMovie-desend.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Blender Institute"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/SpringOpenMovie-final_scene.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SpringOpenMovie-final_scene.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Blender Institute"
+      }
+    ]
+  }
 ];

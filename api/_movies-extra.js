@@ -260,5 +260,35 @@ module.exports = [
         "attribution": "Nina Paley"
       }
     ]
+  },
+  {
+    "id": "m114",
+    "ru": "Большой Бак",
+    "en": "Big Buck Bunny",
+    "aliases": ["Big Buck Bunny", "Большой Бак", "Биг Бак Банни"],
+    "year": 2008,
+    "frames": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Big.Buck.Bunny.-.Bunny.with.Bow.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big.Buck.Bunny.-.Bunny.with.Bow.png",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "(c) copyright Blender Foundation | www.bigbuckbunny.org"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Big.Buck.Bunny.-.Frank.Rinky.Gimera.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big.Buck.Bunny.-.Frank.Rinky.Gimera.png",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "(c) copyright Blender Foundation | www.bigbuckbunny.org"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Big.Buck.Bunny.-.Landscape.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big.Buck.Bunny.-.Landscape.png",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "(c) copyright Blender Foundation | www.bigbuckbunny.org"
+      }
+    ]
   }
 ];

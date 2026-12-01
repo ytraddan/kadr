@@ -26,7 +26,8 @@ const movies = [
   { id: 'm134', ru: 'Человек-паук: Нет пути домой', en: 'Spider-Man: No Way Home', year: 2021, studio: 'Sony Pictures', slug: 'spider-man-no-way-home-2021' }
 ];
 
-const manualFrameNumbers = { m118: [404, 454], m120: [454, 785], m121: [404, 785], m131: [454, 872], m133: [821, 872] };\nconst blocked = /\b(poster|logo|title.?card|title.?screen|credits?|cover|wallpaper|banner|promo|promotional|dvd|blu.?ray|soundtrack|book.?cover|fan.?art|making.?of|behind.?the.?scenes|on.?set|choreography|cosplay|toy|figure|figurine|review|premiere|screening|merchandise|press.?kit|avatar|favicon|header|site.?logo)\b/i;
+const manualFrameNumbers = { m118: [404, 454], m120: [454, 785], m121: [404, 785], m131: [454, 872], m133: [821, 872] };
+const blocked = /\b(poster|logo|title.?card|title.?screen|credits?|cover|wallpaper|banner|promo|promotional|dvd|blu.?ray|soundtrack|book.?cover|fan.?art|making.?of|behind.?the.?scenes|on.?set|choreography|cosplay|toy|figure|figurine|review|premiere|screening|merchandise|press.?kit|avatar|favicon|header|site.?logo)\b/i;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const clean = (s = '') => String(s).replace(/&amp;/g, '&').replace(/&#038;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").trim();
 const norm = (s = '') => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();

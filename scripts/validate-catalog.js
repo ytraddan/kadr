@@ -7,6 +7,7 @@ const frameDir = path.join(__dirname, '..', 'public', 'frames');
 const ids = new Set();
 const names = new Set();
 const frameNames = new Set();
+const remoteUrls = new Set();
 const errors = [];
 
 for (const movie of movies) {
@@ -22,13 +23,30 @@ for (const movie of movies) {
     continue;
   }
   for (const frame of movie.frames) {
-    if (typeof frame !== 'string' || path.basename(frame) !== frame || !/\.(jpe?g|png|webp)$/i.test(frame)) {
-      errors.push(movie.id + ': недопустимое имя файла кадра: ' + frame);
+    if (typeof frame === 'string') {
+      if (path.basename(frame) !== frame || !/\.(jpe?g|png|webp)$/i.test(frame)) {
+        errors.push(movie.id + ': недопустимое имя файла кадра: ' + frame);
+        continue;
+      }
+      if (frameNames.has(frame)) errors.push(movie.id + ': кадр повторно используется: ' + frame);
+      frameNames.add(frame);
+      if (!fs.existsSync(path.join(frameDir, frame))) errors.push(movie.id + ': файл кадра не найден: ' + frame);
       continue;
     }
-    if (frameNames.has(frame)) errors.push(movie.id + ': кадр повторно используется: ' + frame);
-    frameNames.add(frame);
-    if (!fs.existsSync(path.join(frameDir, frame))) errors.push(movie.id + ': файл кадра не найден: ' + frame);
+    if (!frame || typeof frame !== 'object' || Array.isArray(frame)) {
+      errors.push(movie.id + ': кадр должен быть именем локального файла или объектом внешнего источника');
+      continue;
+    }
+    const isHttps = (value) => {
+      try { return new URL(value).protocol === 'https:'; } catch (_) { return false; }
+    };
+    if (!isHttps(frame.url)) errors.push(movie.id + ': внешний кадр должен иметь HTTPS url');
+    if (!isHttps(frame.sourceUrl)) errors.push(movie.id + ': у внешнего кадра должна быть HTTPS-ссылка на страницу источника');
+    if (!isHttps(frame.licenseUrl)) errors.push(movie.id + ': у внешнего кадра должна быть HTTPS-ссылка на лицензию');
+    if (typeof frame.license !== 'string' || !frame.license.trim()) errors.push(movie.id + ': у внешнего кадра не указана лицензия');
+    if (typeof frame.attribution !== 'string' || !frame.attribution.trim()) errors.push(movie.id + ': у внешнего кадра не указана атрибуция автора/правообладателя');
+    if (frame.url && remoteUrls.has(frame.url)) errors.push(movie.id + ': внешний URL кадра повторно используется: ' + frame.url);
+    if (frame.url) remoteUrls.add(frame.url);
   }
 }
 
@@ -37,6 +55,6 @@ if (errors.length) {
   for (const error of errors) console.error(' - ' + error);
   process.exitCode = 1;
 } else {
-  console.log('Каталог OK: ' + movies.length + ' фильмов, ' + frameNames.size + ' уникальных кадров.');
-  console.log('Фильмы без локальных кадров: 0.');
+  const remoteCount = movies.reduce((n, m) => n + m.frames.filter((f) => f && typeof f === 'object').length, 0);
+  console.log('Каталог OK: ' + movies.length + ' фильмов, ' + frameNames.size + ' локальных и ' + remoteCount + ' внешних кадров.');
 }

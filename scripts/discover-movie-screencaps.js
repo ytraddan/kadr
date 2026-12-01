@@ -26,7 +26,7 @@ const movies = [
   { id: 'm134', ru: 'Человек-паук: Нет пути домой', en: 'Spider-Man: No Way Home', year: 2021, studio: 'Sony Pictures', slug: 'spider-man-no-way-home-2021' }
 ];
 
-const manualFrameNumbers = { m118: [505, 821], m120: [404, 735], m121: [404, 735] };
+const manualFrameNumbers = { m118: [505, 821], m120: [404, 735], m121: [404, 872] };
 const blocked = /\b(poster|logo|title.?card|title.?screen|credits?|cover|wallpaper|banner|promo|promotional|dvd|blu.?ray|soundtrack|book.?cover|fan.?art|making.?of|behind.?the.?scenes|on.?set|choreography|cosplay|toy|figure|figurine|review|premiere|screening|merchandise|press.?kit|avatar|favicon|header|site.?logo)\b/i;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const clean = (s = '') => String(s).replace(/&amp;/g, '&').replace(/&#038;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").trim();

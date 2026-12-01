@@ -7,6 +7,11 @@ on:
     paths:
       - 'scripts/discover-movie-screencaps.js'
       - '.github/workflows/frame-discovery.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/discover-movie-screencaps.js'
+      - '.github/workflows/frame-discovery.yml'
 
 permissions:
   contents: write
@@ -21,10 +26,17 @@ jobs:
         with:
           node-version: 20
       - name: Find galleries and collect two frame URLs per popular film
-        run: npm run catalog:discover -- --apply
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            npm run catalog:discover -- --apply
+          else
+            npm run catalog:discover
+          fi
       - name: Validate imported catalog
+        if: github.event_name == 'push'
         run: npm run catalog:check
       - name: Commit catalog additions
+        if: github.event_name == 'push'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

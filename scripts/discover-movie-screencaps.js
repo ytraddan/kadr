@@ -17,16 +17,16 @@ const movies = [
   { id: 'm125', ru: 'Властелин колец: Братство кольца', en: 'The Lord of the Rings: The Fellowship of the Ring', year: 2001, studio: 'New Line Cinema', slug: 'lord-rings-fellowship-ring-2001' },
   { id: 'm126', ru: 'Тёмный рыцарь', en: 'The Dark Knight', year: 2008, studio: 'Warner Bros.', slug: 'dark-knight-2008' },
   { id: 'm127', ru: 'Начало', en: 'Inception', year: 2010, studio: 'Warner Bros.', slug: 'inception-2010' },
-  { id: 'm128', ru: 'Интерстеллар', en: 'Interstellar', year: 2014, studio: 'Paramount Pictures / Warner Bros.', slug: 'interstellar-2014' },
+  { id: 'm128', ru: 'Аватар', en: 'Avatar', year: 2009, studio: '20th Century Fox', slug: 'avatar-2009' },
   { id: 'm129', ru: 'Мстители: Финал', en: 'Avengers: Endgame', year: 2019, studio: 'Marvel Studios', slug: 'avengers-end-game-2019-4k' },
   { id: 'm130', ru: 'Дюна: Часть вторая', en: 'Dune: Part Two', year: 2024, studio: 'Warner Bros.', slug: 'dune-part-two-2024-4k' },
   { id: 'm131', ru: 'Джокер', en: 'Joker', year: 2019, studio: 'Warner Bros.', slug: 'joker-2019' },
-  { id: 'm132', ru: 'Оппенгеймер', en: 'Oppenheimer', year: 2023, studio: 'Universal Pictures', slug: 'oppenheimer-2023' },
+  { id: 'm132', ru: 'Марсианин', en: 'The Martian', year: 2015, studio: '20th Century Fox', slug: 'the-martian-2015' },
   { id: 'm133', ru: 'Барби', en: 'Barbie', year: 2023, studio: 'Warner Bros.', slug: 'barbie-2023' },
   { id: 'm134', ru: 'Человек-паук: Нет пути домой', en: 'Spider-Man: No Way Home', year: 2021, studio: 'Sony Pictures', slug: 'spider-man-no-way-home-2021' }
 ];
 
-const blocked = /\b(poster|logo|title.?card|title.?screen|credits?|cover|wallpaper|banner|promo|promotional|dvd|blu.?ray|soundtrack|book.?cover|fan.?art|making.?of|behind.?the.?scenes|on.?set|choreography|cosplay|toy|figure|figurine|review|premiere|screening|merchandise|press.?kit|avatar|favicon|header|site.?logo)\b/i;
+const manualFrameNumbers = { m118: [404, 454], m120: [454, 785], m121: [404, 785], m131: [454, 872], m133: [821, 872] };\nconst blocked = /\\b(poster|logo|title.?card|title.?screen|credits?|cover|wallpaper|banner|promo|promotional|dvd|blu.?ray|soundtrack|book.?cover|fan.?art|making.?of|behind.?the.?scenes|on.?set|choreography|cosplay|toy|figure|figurine|review|premiere|screening|merchandise|press.?kit|avatar|favicon|header|site.?logo)\\b/i;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const clean = (s = '') => String(s).replace(/&amp;/g, '&').replace(/&#038;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").trim();
 const norm = (s = '') => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -158,6 +158,12 @@ async function discover(movie) {
     usable[Math.min(usable.length - 1, Math.floor(usable.length * 0.34))],
     usable[Math.min(usable.length - 1, Math.floor(usable.length * 0.78))]
   ];
+  if (manualFrameNumbers[movie.id]) {
+    const overrides = manualFrameNumbers[movie.id].map((number) => usable.find((url) => {
+      try { return new URL(url).pathname.endsWith('-' + number + '.jpg'); } catch (_) { return false; }
+    }));
+    if (overrides.every(Boolean) && overrides[0] !== overrides[1]) selectedUrls = overrides;
+  }
   selectedUrls = [...new Set(selectedUrls)].filter(Boolean).slice(0, 2);
   if (selectedUrls.length < 2) {
     return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected: [], errors, status: 'insufficient-images' };

@@ -4,29 +4,29 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const movies = [
-  { id: 'm115', ru: 'Назад в будущее', en: 'Back to the Future', year: 1985, studio: 'Universal Pictures', slug: 'back-to-the-future-1985' },
-  { id: 'm116', ru: 'Терминатор', en: 'The Terminator', year: 1984, studio: 'Orion Pictures', slug: 'the-terminator-1984' },
-  { id: 'm117', ru: 'Охотники за привидениями', en: 'Ghostbusters', year: 1984, studio: 'Columbia Pictures', slug: 'ghostbusters-1984' },
-  { id: 'm118', ru: 'Крепкий орешек', en: 'Die Hard', year: 1988, studio: '20th Century Fox', slug: 'die-hard-1988-4k' },
-  { id: 'm119', ru: 'Сияние', en: 'The Shining', year: 1980, studio: 'Warner Bros.', slug: 'the-shining-1980' },
-  { id: 'm120', ru: 'Матрица', en: 'The Matrix', year: 1999, studio: 'Warner Bros.', slug: 'matrix-1999' },
-  { id: 'm121', ru: 'Криминальное чтиво', en: 'Pulp Fiction', year: 1994, studio: 'Miramax', slug: 'pulp-fiction-1994' },
-  { id: 'm122', ru: 'Парк Юрского периода', en: 'Jurassic Park', year: 1993, studio: 'Universal Pictures', slug: 'jurassic-park-1993' },
-  { id: 'm123', ru: 'Один дома', en: 'Home Alone', year: 1990, studio: '20th Century Fox', slug: 'home-alone-1990' },
-  { id: 'm124', ru: 'Титаник', en: 'Titanic', year: 1997, studio: '20th Century Fox / Paramount Pictures', slug: 'titanic-1997' },
-  { id: 'm125', ru: 'Властелин колец: Братство кольца', en: 'The Lord of the Rings: The Fellowship of the Ring', year: 2001, studio: 'New Line Cinema', slug: 'lord-rings-fellowship-ring-2001' },
-  { id: 'm126', ru: 'Тёмный рыцарь', en: 'The Dark Knight', year: 2008, studio: 'Warner Bros.', slug: 'dark-knight-2008' },
-  { id: 'm127', ru: 'Начало', en: 'Inception', year: 2010, studio: 'Warner Bros.', slug: 'inception-2010' },
-  { id: 'm128', ru: 'Мстители', en: 'The Avengers', year: 2012, studio: 'Marvel Studios', slug: 'the-avengers-2012' },
-  { id: 'm129', ru: 'Мстители: Финал', en: 'Avengers: Endgame', year: 2019, studio: 'Marvel Studios', slug: 'avengers-end-game-2019-4k' },
-  { id: 'm130', ru: 'Дюна: Часть вторая', en: 'Dune: Part Two', year: 2024, studio: 'Warner Bros.', slug: 'dune-part-two-2024-4k' },
-  { id: 'm131', ru: 'Джокер', en: 'Joker', year: 2019, studio: 'Warner Bros.', slug: 'joker-2019' },
-  { id: 'm132', ru: 'Марсианин', en: 'The Martian', year: 2015, studio: '20th Century Fox', slug: 'the-martian-2015' },
-  { id: 'm133', ru: 'Барби', en: 'Barbie', year: 2023, studio: 'Warner Bros.', slug: 'barbie-2023' },
-  { id: 'm134', ru: 'Человек-паук: Нет пути домой', en: 'Spider-Man: No Way Home', year: 2021, studio: 'Sony Pictures', slug: 'spider-man-no-way-home-2021' }
+  { id: 'm115', ru: 'Терминатор', en: 'The Terminator', year: 1984, studio: 'Orion Pictures', slug: 'the-terminator-1984' },
+  { id: 'm116', ru: 'Охотники за привидениями', en: 'Ghostbusters', year: 1984, studio: 'Columbia Pictures', slug: 'ghostbusters-1984' },
+  { id: 'm117', ru: 'Матрица', en: 'The Matrix', year: 1999, studio: 'Warner Bros.', slug: 'the-matrix-1999-4k' },
+  { id: 'm118', ru: 'Один дома', en: 'Home Alone', year: 1990, studio: '20th Century Fox', slug: 'home-alone-1990' },
+  { id: 'm119', ru: 'День независимости', en: 'Independence Day', year: 1996, studio: '20th Century Fox', slug: 'independence-day-1996' },
+  { id: 'm120', ru: 'Мумия', en: 'The Mummy', year: 1999, studio: 'Universal Pictures', slug: 'mummy-1999' },
+  { id: 'm121', ru: 'Спасти рядового Райана', en: 'Saving Private Ryan', year: 1998, studio: 'DreamWorks Pictures / Paramount Pictures', slug: 'saving-private-ryan-1998' },
+  { id: 'm122', ru: 'Железный человек', en: 'Iron Man', year: 2008, studio: 'Marvel Studios / Paramount Pictures', slug: 'iron-man-2008' },
+  { id: 'm123', ru: 'Марсианин', en: 'The Martian', year: 2015, studio: '20th Century Fox', slug: 'the-martian-2015' },
+  { id: 'm124', ru: 'Человек-паук: Нет пути домой', en: 'Spider-Man: No Way Home', year: 2021, studio: 'Sony Pictures / Marvel Studios', slug: 'spider-man-no-way-home-2021' },
+  { id: 'm125', ru: 'Дюна: Часть вторая', en: 'Dune: Part Two', year: 2024, studio: 'Warner Bros.', slug: 'dune-part-two-2024-4k' },
+  { id: 'm126', ru: 'Крик', en: 'Scream', year: 1996, studio: 'Dimension Films', slug: 'scream-1996' },
+  { id: 'm127', ru: 'Один дома 2: Затерянный в Нью-Йорке', en: 'Home Alone 2: Lost in New York', year: 1992, studio: '20th Century Fox', slug: 'home-alone-2-lost-in-new-york-1992' },
+  { id: 'm128', ru: 'Аполлон 13', en: 'Apollo 13', year: 1995, studio: 'Universal Pictures', slug: 'apollo-13-1995' },
+  { id: 'm129', ru: 'Остин Пауэрс: Человек-загадка международного масштаба', en: 'Austin Powers: International Man of Mystery', year: 1997, studio: 'New Line Cinema', slug: 'austin-powers-international-man-of-mystery-1997' },
+  { id: 'm130', ru: 'Джуманджи', en: 'Jumanji', year: 1995, studio: 'TriStar Pictures', slug: 'jumanji-1995' },
+  { id: 'm131', ru: 'Гарри Поттер и философский камень', en: 'Harry Potter and the Sorcerer’s Stone', year: 2001, studio: 'Warner Bros.', slug: 'harry-potter-and-the-sorcerers-stone-2001' },
+  { id: 'm132', ru: 'Тёмный рыцарь: Возрождение легенды', en: 'The Dark Knight Rises', year: 2012, studio: 'Warner Bros.', slug: 'dark-knight-rises-2012' },
+  { id: 'm133', ru: 'Великий Гэтсби', en: 'The Great Gatsby', year: 2013, studio: 'Warner Bros.', slug: 'great-gatsby-2013' },
+  { id: 'm134', ru: 'Балбесы', en: 'The Goonies', year: 1985, studio: 'Warner Bros.', slug: 'the-goonies-1985-4k' }
 ];
 
-const manualFrameNumbers = { m118: [505, 821], m120: [404, 735], m121: [404, 872] };
+const manualFrameNumbers = {};
 const blocked = /\b(poster|logo|title.?card|title.?screen|credits?|cover|wallpaper|banner|promo|promotional|dvd|blu.?ray|soundtrack|book.?cover|fan.?art|making.?of|behind.?the.?scenes|on.?set|choreography|cosplay|toy|figure|figurine|review|premiere|screening|merchandise|press.?kit|avatar|favicon|header|site.?logo)\b/i;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const clean = (s = '') => String(s).replace(/&amp;/g, '&').replace(/&#038;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").trim();
@@ -222,7 +222,7 @@ function applyCatalog(report) {
   let source = fs.readFileSync(catalogPath, 'utf8');
   const existingIds = new Set([...source.matchAll(/\bid\s*:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]));
   const additions = report.films
-    .filter((film) => film.selected && film.selected.length >= 2 && !existingIds.has(film.id))
+    .filter((film) => film.selected && film.selected.length >= 2 && film.selected.every((frame) => frame.previewFile && !frame.previewError) && !existingIds.has(film.id))
     .map((film) => ({
       id: film.id,
       ru: film.ru,
@@ -246,7 +246,7 @@ function applyCatalog(report) {
   const report = {
     generatedAt: new Date().toISOString(),
     source: 'Movie-Screencaps.com',
-    note: 'Review candidates visually before importing. The archive states non-commercial entertainment/education use only; this is not a licence from the film studios.',
+    note: 'Review candidates visually before importing. The archive states non-commercial entertainment/education use only; this is not a licence from the film studios. Preview files must download successfully before any record is added.',
     films: []
   };
 
@@ -285,7 +285,7 @@ function applyCatalog(report) {
     lines.push('- Gallery: ' + film.sourceUrl, '');
   }
   fs.writeFileSync('artifacts/movie-screencaps-discovery.md', lines.join('\n'));
-  if (process.argv.includes('--preview')) {
+  if (process.argv.includes('--preview') || process.argv.includes('--apply')) {
     await savePreviews(report);
     fs.writeFileSync('artifacts/movie-screencaps-discovery.json', JSON.stringify(report, null, 2));
   }

@@ -95,7 +95,7 @@ function isCorrect(guess, m) {
   if (g.length < 2) return false;
   for (const v of variants(m)) {
     if (g === v) return true;
-    const hasSequelNumber = /(?:^|\\s)\\d+$/.test(g) || /(?:^|\\s)\\d+$/.test(v);
+    const hasSequelNumber = /(?:^|\s)\d+$/.test(g) || /(?:^|\s)\d+$/.test(v);
     if (hasSequelNumber) continue;
     const r = ratio(g, v);
     if (v.length >= 5 && r >= 0.82) return true;

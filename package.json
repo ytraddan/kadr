@@ -6,6 +6,7 @@
   },
   "scripts": {
     "catalog:check": "node scripts/validate-catalog.js",
-    "catalog:discover": "node scripts/discover-openverse-frames.js"
+    "catalog:discover": "node scripts/discover-movie-screencaps.js",
+    "catalog:discover:openverse": "node scripts/discover-openverse-frames.js"
   }
 }

@@ -170,6 +170,11 @@ async function discover(movie) {
     return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected: [], errors, status: 'insufficient-images' };
   }
 
+  const needsExtraReview = ['m115', 'm118', 'm120', 'm121', 'm131', 'm133'].includes(movie.id);
+  const candidateIndexes = [0.18, 0.32, 0.46, 0.60, 0.74, 0.88].map((ratio) => Math.min(all.length - 1, Math.floor(all.length * ratio)));
+  const candidates = needsExtraReview
+    ? [...new Set(candidateIndexes.map((index) => all[index]).filter((url) => url && !selectedUrls.includes(url)))].map((url) => ({ url }))
+    : [];
   const selected = selectedUrls.map((url) => ({
     url,
     sourceUrl: pageUrl,
@@ -177,15 +182,16 @@ async function discover(movie) {
     rightsStatus: 'Copyrighted; source archive states non-commercial entertainment/education use only; no studio licence verified',
     rightsUrl: pageUrl
   }));
-  return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected, errors, status: 'needs-visual-check' };
+  return { ...movie, sourceUrl: pageUrl, imageCount: all.length, selected, candidates, errors, status: 'needs-visual-check' };
 }
 
 async function savePreviews(report) {
   const previewDir = path.join(process.cwd(), 'artifacts', 'previews');
   fs.mkdirSync(previewDir, { recursive: true });
   for (const film of report.films) {
-    for (let index = 0; index < (film.selected || []).length; index++) {
-      const frame = film.selected[index];
+    const reviewFrames = [...(film.selected || []), ...(film.candidates || [])];
+    for (let index = 0; index < reviewFrames.length; index++) {
+      const frame = reviewFrames[index];
       try {
         const response = await fetch(frame.url, {
           headers: { 'User-Agent': 'Mozilla/5.0 (compatible; KadrCatalogReview/1.0)', 'Referer': film.sourceUrl },
@@ -200,7 +206,7 @@ async function savePreviews(report) {
         const ext = type.includes('png') ? 'png' : type.includes('webp') ? 'webp' : type.includes('avif') ? 'avif' : 'jpg';
         const filename = film.id + '-' + (index + 1) + '.' + ext;
         fs.writeFileSync(path.join(previewDir, filename), bytes);
-        frame.previewFile = 'previews/' + filename;
+        frame.previewFile = 'previews/' + film.id + '-' + (index + 1) + '.' + ext;
         frame.previewBytes = bytes.length;
       } catch (error) {
         frame.previewError = String(error.message || error);
@@ -278,6 +284,7 @@ function applyCatalog(report) {
   fs.writeFileSync('artifacts/movie-screencaps-discovery.md', lines.join('\n'));
   if (process.argv.includes('--preview')) {
     await savePreviews(report);
+    fs.writeFileSync('artifacts/movie-screencaps-discovery.json', JSON.stringify(report, null, 2));
   }
   if (process.argv.includes('--apply')) {
     report.addedMovieIds = applyCatalog(report);

@@ -72,7 +72,7 @@
    - `UPSTASH_REDIS_REST_URL`
    - `UPSTASH_REDIS_REST_TOKEN`
 
-5. Выполните деплой:
+4. Выполните деплой:
 
    ```bash
    vercel --prod
@@ -103,6 +103,7 @@ API должен вернуть JSON с полями `ok`, `movies` и `storage`
 ```text
 .
 ├── api/
+│   ├── game.js       # API комнат и игровая логика
 │   └── _clues.js     # Подсказки для специальных раундов
 ├── public/
 │   ├── index.html    # Страница приложения

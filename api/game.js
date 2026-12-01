@@ -145,7 +145,7 @@ function finishRound(r) {
   const m = byId(cur.movie);
   const results = {};
   for (const [pid, a] of Object.entries(cur.answers)) results[pid] = { ok: !!a.ok, pts: a.pts || 0 };
-  r.history.push({ frame: cur.frame, ru: m.ru, en: m.en, year: m.year, credit: m.credit || null, creditUrl: m.creditUrl || null, license: m.license || null, licenseUrl: m.licenseUrl || null, results });
+  r.history.push({ frame: cur.frame, ru: m.ru, en: m.en, year: m.year, results });
 }
 function tick(r) {
   const t = now();
@@ -184,7 +184,7 @@ function publicState(r, me) {
     if (r.phase === 'reveal') {
       const results = {};
       for (const [pid, a] of Object.entries(cur.answers)) results[pid] = { ok: !!a.ok, pts: a.pts || 0, choice: a.choice ?? null, text: (a.tries || [null]).slice(-1)[0] };
-      st.reveal = { ru: m.ru, en: m.en, year: m.year, credit: m.credit || null, creditUrl: m.creditUrl || null, license: m.license || null, licenseUrl: m.licenseUrl || null, correctIndex: cur.correctIndex, until: r.revealUntil, results };
+      st.reveal = { ru: m.ru, en: m.en, year: m.year, correctIndex: cur.correctIndex, until: r.revealUntil, results };
     }
   }
   if (r.phase === 'final') {

@@ -128,9 +128,11 @@ function makeGamePlan(rounds) {
   const eligible = shuffle(MOVIES.filter((m) => CLUES[m.id]).map((m) => m.id));
   const positions = [];
   const candidates = shuffle(Array.from({ length: rounds }, (_, i) => i).filter((i) => i > 0 && i < rounds - 1));
-  for (const pos of candidates) {
-    if (positions.every((p) => Math.abs(p - pos) > 1)) positions.push(pos);
-    if (positions.length >= Math.min(specialCount, eligible.length)) break;
+  if (specialCount > 0 && eligible.length > 0) {
+    for (const pos of candidates) {
+      if (positions.every((p) => Math.abs(p - pos) > 1)) positions.push(pos);
+      if (positions.length >= Math.min(specialCount, eligible.length)) break;
+    }
   }
   const deck = new Array(rounds);
   const roundKinds = new Array(rounds).fill('image');

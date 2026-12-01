@@ -5,6 +5,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "catalog:check": "node scripts/validate-catalog.js"
+    "catalog:check": "node scripts/validate-catalog.js",
+    "catalog:discover": "node scripts/discover-openverse-frames.js"
   }
 }

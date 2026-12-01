@@ -89,5 +89,146 @@ module.exports = [
         attribution: "Robert Wiene (film still)"
       }
     ]
+  },
+  {
+    "id": "m110",
+    "ru": "Мечта слонов",
+    "en": "Elephants Dream",
+    "aliases": [
+      "Elephants Dream",
+      "Мечта слонов"
+    ],
+    "year": 2006,
+    "frames": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Elephants_Dream_-_Emo_and_Proog.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_-_Emo_and_Proog.png",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "attribution": "Blender Foundation / Ton Roosendaal et al."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Elephants_Dream_s1_proog.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_s1_proog.jpg",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "attribution": "Blender Foundation / Ton Roosendaal et al."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Elephants_Dream_s2_emo.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_s2_emo.jpg",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "attribution": "Blender Foundation / Ton Roosendaal et al."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Elephants_Dream_s3_both.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_s3_both.jpg",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "attribution": "Blender Foundation / Ton Roosendaal et al."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Elephants_Dream_s6_both.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_s6_both.jpg",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "attribution": "Blender Foundation / Ton Roosendaal et al."
+      }
+    ]
+  },
+  {
+    "id": "m111",
+    "ru": "Синтел",
+    "en": "Sintel",
+    "aliases": [
+      "Sintel",
+      "Синтел"
+    ],
+    "year": 2010,
+    "frames": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sintel_1920x1080.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sintel_1920x1080.png",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "Blender Foundation / Sintel Open Movie Project"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sintel-screenshot-1.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sintel-screenshot-1.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "Blender Foundation / Sintel Open Movie Project"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sintel-screenshot-3.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sintel-screenshot-3.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "Blender Foundation / Sintel Open Movie Project"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sintel-screenshot-4.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sintel-screenshot-4.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "Blender Foundation / Sintel Open Movie Project"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sintel_Screenshot_2016-10-25-20-34-17_2.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sintel_Screenshot_2016-10-25-20-34-17_2.png",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "Blender Foundation / Sintel Open Movie Project"
+      }
+    ]
+  },
+  {
+    "id": "m112",
+    "ru": "Слёзы стали",
+    "en": "Tears of Steel",
+    "aliases": [
+      "Tears of Steel",
+      "Слёзы стали"
+    ],
+    "year": 2012,
+    "frames": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tears_of_Steel_frame_00_1c.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_frame_00_1c.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "Blender Foundation / Project Mango"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tears_of_Steel_frame_01_2a.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_frame_01_2a.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "Blender Foundation / Project Mango"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tears_of_Steel_frame_02_4a.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_frame_02_4a.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "Blender Foundation / Project Mango"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tears_of_Steel_frame_03_1a.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_frame_03_1a.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "Blender Foundation / Project Mango"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tears_of_Steel_frame_03_2e.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_frame_03_2e.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "Blender Foundation / Project Mango"
+      }
+    ]
   }
 ];

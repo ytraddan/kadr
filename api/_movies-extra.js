@@ -148,8 +148,8 @@ module.exports = [
     "year": 2010,
     "frames": [
       {
-        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sintel_1920x1080.png",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sintel_1920x1080.png",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sintel_Screenshot_2016-10-25-20-34-17_3.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sintel_Screenshot_2016-10-25-20-34-17_3.png",
         "license": "CC BY 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
         "attribution": "Blender Foundation / Sintel Open Movie Project"

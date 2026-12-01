@@ -18,8 +18,8 @@ for (const movie of movies) {
   const key = String(movie.ru || '').trim().toLocaleLowerCase('ru');
   if (!key || names.has(key)) errors.push(movie.id + ': пустое или повторяющееся русское название: ' + movie.ru);
   names.add(key);
-  if (!Array.isArray(movie.frames) || movie.frames.length === 0) {
-    errors.push(movie.id + ': у фильма нет кадров — такой фильм нельзя добавлять в игровой пул');
+  if (!Array.isArray(movie.frames) || movie.frames.length < 2) {
+    errors.push(movie.id + ': нужно минимум 2 пригодных кадра — такой фильм нельзя добавлять в игровой пул');
     continue;
   }
   for (const frame of movie.frames) {

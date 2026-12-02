@@ -172,7 +172,7 @@ function publicState(r, me) {
   if (r.phase === 'round' || r.phase === 'reveal') {
     const cur = r.cur;
     const m = byId(cur.movie);
-    st.frame = cur.frame; st.deadline = cur.deadline; st.started = cur.started;
+    st.frame = cur.frame; st.frameFallbacks = m.frames.filter((frame) => frame !== cur.frame); st.deadline = cur.deadline; st.started = cur.started;
     if (cur.options) {
       st.options = cur.options.map((id) => { const o = byId(id); return { title: o.ru, sub: o.en !== o.ru ? `${o.en} · ${o.year}` : String(o.year) }; });
     }
@@ -276,7 +276,7 @@ async function route(method, parts, body, query) {
         if (r.mode === 'options') {
           if (a) throw httpErr(409, 'Ответ уже принят');
           const ch = body.choice;
-          if (typeof ch !== 'number' || ch < 0 || ch >= cur.options.length) throw httpErr(400, 'Нет такого варианта');
+          if (!Number.isInteger(ch) || ch < 0 || ch >= cur.options.length) throw httpErr(400, 'Нет такого варианта');
           ok = ch === cur.correctIndex;
           pts = ok ? scoreFor(r, cur) : 0;
           cur.answers[me.id] = { choice: ch, ok, pts };

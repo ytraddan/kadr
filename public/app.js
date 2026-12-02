@@ -279,10 +279,11 @@
           <figure class="frame ${st.phase === 'reveal' ? 'revealed' : ''}">
             <img id="frameImg" src="${frameUrl(st.frame)}" alt="Кадр из фильма — угадайте, из какого" data-testid="img-frame">
             <div class="frame-skel" aria-hidden="true"></div>
+            <div class="frame-error" role="status" hidden>Не удалось загрузить кадр. Проверьте подключение к интернету.</div>
             <span class="hint ${st.hint ? 'show' : ''}" id="hint" data-testid="text-hint">${esc(st.hint || '')}</span>
             ${rv ? `<figcaption class="answer" data-testid="text-answer"><span class="eyebrow">Это был фильм</span><strong>${esc(rv.ru)}</strong><span>${esc(rv.en !== rv.ru ? rv.en + ' · ' : '')}${rv.year}</span></figcaption>` : ''}
           </figure>
-          <p class="muted small round-instruction" data-testid="text-instruction">${st.phase === 'round' ? (st.mode === 'options' ? 'Выберите фильм, из которого взят кадр.' : 'Введите название фильма, показанного на кадре.') : 'Ответ на раунд'}</p>
+          <p class="muted small round-instruction" data-testid="text-instruction">${st.phase === 'round' ? (st.mode === 'options' ? 'Выберите один из четырёх вариантов — фильм, из которого взят кадр.' : 'Введите название фильма, показанного на кадре.') : 'Правильный ответ'}</p>
           <div id="answerZone">${st.mode === 'options' ? optionsHTML(st) : inputHTML(st)}</div>
         </div>
         <aside class="side">
@@ -292,8 +293,25 @@
         </aside>
       </section>`;
     const img = $('#frameImg');
-    const markLoaded = () => img.closest('.frame').classList.add('loaded');
-    if (img.complete) markLoaded(); else img.addEventListener('load', markLoaded);
+    const frame = img.closest('.frame');
+    const frameCandidates = [st.frame, ...(Array.isArray(st.frameFallbacks) ? st.frameFallbacks : [])];
+    let nextFrame = 1;
+    const markLoaded = () => { frame.classList.add('loaded'); frame.classList.remove('failed'); };
+    const markFailed = () => {
+      frame.classList.add('failed');
+      const message = frame.querySelector('.frame-error');
+      if (message) message.hidden = false;
+    };
+    const tryNextFrame = () => {
+      if (nextFrame < frameCandidates.length) img.src = frameUrl(frameCandidates[nextFrame++]);
+      else markFailed();
+    };
+    img.addEventListener('load', markLoaded);
+    img.addEventListener('error', tryNextFrame);
+    if (img.complete) {
+      if (img.naturalWidth > 0) markLoaded();
+      else tryNextFrame();
+    }
     bindAnswer(st);
     // preload nothing else (frames are secret until the round)
   }
